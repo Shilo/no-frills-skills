@@ -120,16 +120,16 @@ One run for each text, so this shows that it can work, not how often. Sol did no
 
 ## Trial 6: does Crew open only when it helps, 2026-12-29
 
-The photo tool again, and a small job: a file with two short game ideas. The runs were stopped once this was clear.
+The photo tool again, and a small job: a file with two short game ideas. Most runs were stopped once this was clear.
 
 | Start line | Small job | Photo tool |
 |---|---|---|
 | Names the work that needs Crew, risk last | Closed: Sol, DeepSeek | Opened: Sol. Skipped: DeepSeek, as "overkill" |
-| Risk first, "even if the job looks easy" | Closed: DeepSeek | Opened: DeepSeek, two of two |
-
-Sol did not run with the second line.
+| Risk first, "even if the job looks easy" | Closed: Sol, DeepSeek | Opened: Sol, DeepSeek, every run |
 
 Opening Crew was not enough. Of the two DeepSeek runs with the second line, one wrote code without the plan check. Step 4 now says that own care or tests do not replace it. In the next two runs, one opened only `CHALLENGE.md`, which did not say how to start another provider, so it now links `TEAM.md`. In the last two runs, both found the tools and wrote no code first. One ran on until Sol high had its plan, the other was stopped while it planned.
+
+Then Sol and DeepSeek each ran the photo tool to the end with the final text, told not to use Claude. Each had the other check the plan before any code and the result after it, sent the repairs back once, and stopped. All tests passed, and a sort and undo by hand with two photos of the same name lost nothing. Sol needed 11 minutes and 285 lines, DeepSeek 19 minutes and 1,098 lines for the same job, because it repaired rare faults too. Opus did not check with the final text.
 
 ## Limits
 
