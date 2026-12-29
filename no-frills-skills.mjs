@@ -14,7 +14,7 @@ const all = [...own, ...Object.keys(others)]
 
 const [action, ...wanted] = process.argv.slice(2)
 if (!['setup', 'status', 'remove'].includes(action) || wanted.some((name) => !all.includes(name))) {
-  console.error(`Usage: agent-skills setup|status|remove [skill...]\nSkills: ${all.join(', ')}. Without a name: all.`)
+  console.error(`Usage: no-frills-skills setup|status|remove [skill...]\nSkills: ${all.join(', ')}. Without a name: all.`)
   process.exit(1)
 }
 const names = wanted.length ? wanted : all
@@ -23,16 +23,17 @@ const claude = process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), '.claude
 const codex = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex')
 // Claude Code reads the first folder. Codex, OpenCode, and many others read the second one.
 const folders = [path.join(claude, 'skills'), path.join(os.homedir(), '.agents', 'skills')]
-// OpenCode reads the rules of Claude Code only in its own terminal, not in T3 Code. The text in README.md covers that.
+// Other agents add the line themselves, see the end of setup.
 const ruleFiles = [path.join(claude, 'CLAUDE.md'), path.join(codex, 'AGENTS.md')]
 const gemini = path.join(os.homedir(), '.gemini')
 if (fs.existsSync(gemini)) ruleFiles.push(path.join(gemini, 'GEMINI.md'))
+// The line that makes a skill start by itself. A skill without a line starts by its description or when the user calls it.
 const rules = {
   crew: 'Before you start a request of the user that is more than a quick question or a tiny edit, use the skill `crew`. Not if you are a delegate or subagent with a brief.',
 }
 // In a clone the skills are linked, so that a change counts at once. A package from npx lies in a cache that disappears, so it copies.
 const isClone = fs.existsSync(path.join(root, '.git'))
-const MARK = '.from-agent-skills'
+const MARK = '.from-no-frills-skills'
 let failed = false
 
 for (const name of names) {
@@ -46,7 +47,11 @@ for (const name of names) {
   for (const folder of folders) placeSkill(name, folder)
   if (rules[name]) for (const file of ruleFiles) placeRule(rules[name], file)
 }
-if (action === 'setup' && !failed) console.log('\nDone. Start a new session of your agent.')
+if (action === 'setup') {
+  const lines = names.map((name) => rules[name]).filter(Boolean)
+  if (lines.length) console.log(`\nStart lines, for the global instructions of an agent that is not listed above:\n${lines.join('\n')}`)
+  if (!failed) console.log('\nDone. Start a new session of your agent.')
+}
 process.exitCode = failed ? 1 : 0
 
 function placeSkill(name, folder) {
@@ -68,7 +73,7 @@ function placeSkill(name, folder) {
     if (isClone) fs.symlinkSync(source, target, 'junction')
     else {
       fs.cpSync(source, target, { recursive: true })
-      fs.writeFileSync(path.join(target, MARK), 'Made by agent-skills setup, which replaces this folder.\n')
+      fs.writeFileSync(path.join(target, MARK), 'Made by no-frills-skills setup, which replaces this folder.\n')
     }
   }
   report(target, fs.existsSync(path.join(target, 'SKILL.md')))

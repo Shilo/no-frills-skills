@@ -4,7 +4,9 @@ Newest first. Each with its reason and what would change it.
 
 ## 2026-12-29
 
-- **One command and one text to paste install everything.** `npx` runs `agent-skills.mjs` straight from GitHub, so nobody needs a clone. The text for agents also covers agents that the command does not know. It copies the skills, because the cache of npx disappears, and marks its copies, so that an update never deletes a folder of somebody else. In a clone it still links.
+- **The collection is called No Frills Skills.** Opus and Astra both chose it from the names that the owner liked. It rhymes, it says simple and nothing extra, and it fits any later skill. The tagline promises the result, because "no frills" can sound cheap.
+- **No app is needed.** Crew named the tools of T3 Code. Now it says what to do, and the leader uses the tools of its app or the command line of another provider. The trials ran in T3 Code only.
+- **One command and one text to paste install everything.** `npx` runs `no-frills-skills.mjs` straight from GitHub, so nobody needs a clone. The text for agents also covers agents that the command does not know. It copies the skills, because the cache of npx disappears, and marks its copies, so that an update never deletes a folder of somebody else. In a clone it still links.
 - **SimplySay is installed from its own repository.** The setup runs the setup of SimplySay. A copy or a Git submodule here would grow old or bring its whole website along.
 - **No version numbers in the skill.** T3 Code lists the models with their exact names and options, so the leader takes the newest version of each name. Before, four lines with fixed names had to be changed by hand for each new version. The risk: a new version can be better or worse in its role than the one we tried (Opus 5.6, Astra 6.3, Sol 6.2, DeepSeek 4.1 Flash).
 - **The council is its own short file, opened by one sentence in step 3.** Load the extra instructions only for decisions that need independent drafts. The models stay named, because the chooser decided the quality in our trial (72 points with Sol, 53 with Opus).

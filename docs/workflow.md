@@ -47,7 +47,7 @@ Not used: Fable (cost more and scored lower), Terra (gave up on building), Haiku
 
 ## Check the results
 
-Use `node tools/agent-cost.mjs --days 7 --top 15` in T3 Code to compare similar weeks at API list prices. Check how often work needs repairs. If that rate rises, try Opus for implementation and compare again.
+If you use T3 Code, `node tools/agent-cost.mjs --days 7 --top 15` compares similar weeks at API list prices. Check how often work needs repairs. If that rate rises, try Opus for implementation and compare again.
 
 ## How sure is this?
 

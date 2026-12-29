@@ -1,12 +1,12 @@
 {
-  "name": "shilo-agent-skills",
+  "name": "no-frills-skills",
   "version": "1.0.0",
   "private": true,
-  "description": "Agent skills worth having in every session.",
+  "description": "Less to manage, more work done. Simple skills that make AI agents easier to work with.",
   "license": "MIT",
-  "repository": "github:Shilo/agent-skills",
+  "repository": "github:Shilo/no-frills-skills",
   "type": "module",
-  "bin": "agent-skills.mjs",
+  "bin": "no-frills-skills.mjs",
   "files": ["skills"],
   "engines": { "node": ">=20" }
 }
