@@ -4,6 +4,7 @@ Newest first. Each with its reason and what would change it.
 
 ## 2026-12-29
 
+- **Crew stays closed for small, clear, safe jobs.** It opened for two short notes in a document, where it only said to do the work alone. The start line and the description now name the work that needs it, and the risks. Step 2 stays, for jobs that turn out to be small. The risk comes first in the line, because DeepSeek skipped Crew for the photo tool as "overkill" when it came last.
 - **Risk has its own step, and the tools of the app come first.** Five runs of one request showed the faults ([trial 5](research/trials.md)). A job that could lose photos counted as small, models built before the plan was checked, and DeepSeek used the command line of OpenCode, which restarted OpenCode and cut off its tools. The tools of T3 Code are named as an example. No app is needed.
 - **One look at the repairs, then stop.** DeepSeek went into a third round about faults that hardly happen in normal use.
 - **The collection is called No Frills Skills.** Opus and Astra both chose it from the names that the owner liked. It rhymes, it says simple and nothing extra, and it fits any later skill. The tagline promises the result, because "no frills" can sound cheap.

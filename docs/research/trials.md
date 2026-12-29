@@ -118,6 +118,19 @@ The same request each time, in T3 Code, without a word about Crew: a small tool 
 
 One run for each text, so this shows that it can work, not how often. Sol did not run again with the last text.
 
+## Trial 6: does Crew open only when it helps, 2026-12-29
+
+The photo tool again, and a small job: a file with two short game ideas. The runs were stopped once this was clear.
+
+| Start line | Small job | Photo tool |
+|---|---|---|
+| Names the work that needs Crew, risk last | Closed: Sol, DeepSeek | Opened: Sol. Skipped: DeepSeek, as "overkill" |
+| Risk first, "even if the job looks easy" | Closed: DeepSeek | Opened: DeepSeek, two of two |
+
+Sol did not run with the second line.
+
+Opening Crew was not enough. Of the two DeepSeek runs with the second line, one wrote code without the plan check. Step 4 now says that own care or tests do not replace it. In the next two runs, one opened only `CHALLENGE.md`, which did not say how to start another provider, so it now links `TEAM.md`. In the last two runs, both found the tools and wrote no code first. One ran on until Sol high had its plan, the other was stopped while it planned.
+
 ## Limits
 
 - Repositories in TypeScript, PHP, and Rust, limited stylistic variety. No frontend taste, no long session.

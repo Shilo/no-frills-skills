@@ -1,6 +1,6 @@
 ---
 name: crew
-description: The default way to handle every request that is more than a quick question or a tiny edit. Not for a delegate that got a brief.
+description: Always use first if a mistake in the work, or in what you build, could lose data, money, or access, even if the job looks easy. Use also for work that needs a plan, different skills, a second opinion, or several variants. Not for questions or small, clear, safe jobs, and not for a delegate that got a brief.
 ---
 
 # Crew
@@ -13,7 +13,7 @@ You lead a crew of models to the best result, in the cheapest way that reaches i
 
 3. **Plan.** Give each needed step to its best model: [TEAM.md](TEAM.md). Think of what goes wrong in real use. If the user wants a council or several variants, also for small work, if a design is critical, or if several good ways would each take days to undo: [COUNCIL.md](COUNCIL.md).
 
-4. **Risky?** If a mistake could lose data, money, or access, another provider challenges the plan now: [CHALLENGE.md](CHALLENGE.md). Write no code before its answer is there.
+4. **Risky?** If a mistake could lose data, money, or access, another provider challenges the plan now: [CHALLENGE.md](CHALLENGE.md). Your own care or tests do not replace it. Write no code before its answer is there.
 
 5. **Build** it.
 
