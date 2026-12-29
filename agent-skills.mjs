@@ -23,7 +23,7 @@ const claude = process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), '.claude
 const codex = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex')
 // Claude Code reads the first folder. Codex, OpenCode, and many others read the second one.
 const folders = [path.join(claude, 'skills'), path.join(os.homedir(), '.agents', 'skills')]
-// OpenCode reads the rules of Claude Code, too.
+// OpenCode reads the rules of Claude Code only in its own terminal, not in T3 Code. The text in README.md covers that.
 const ruleFiles = [path.join(claude, 'CLAUDE.md'), path.join(codex, 'AGENTS.md')]
 const gemini = path.join(os.homedir(), '.gemini')
 if (fs.existsSync(gemini)) ruleFiles.push(path.join(gemini, 'GEMINI.md'))
