@@ -7,7 +7,7 @@
 
 **Less to manage, more work done.** No Frills Skills are simple skills that make AI agents easier to work with. Say what you want in your own words, and the skills do the rest in every session.
 
-**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Brand assets](docs/brand.md)
+**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Website](https://shilo.github.io/no-frills-skills/) · [Brand assets](docs/brand.md)
 
 ## Skills
 

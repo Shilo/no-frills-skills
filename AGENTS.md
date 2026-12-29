@@ -21,6 +21,7 @@ The skills that belong in every session of every agent. Small, and a person uses
 - Let a model of another provider challenge the change, and challenge its findings back. Prefer deleting to adding.
 - Write the reason into [docs/decisions.md](docs/decisions.md), with the trial or source. Say when something was not tested.
 - README.md is for people who use the skills: for each skill one section with the practical use and a tiny example, no inner workings. The install text names no skill, so that it stays true for the next one.
+- The [website](site/build.mjs) builds itself from README.md, so never add content to it. After you change README.md, translate the new texts: [TRANSLATING.md](site/src/locales/TRANSLATING.md).
 - `node no-frills-skills.mjs status crew` must pass. In a clone, `setup` links the skills, so a change counts at once. With npx it copies them.
 - A skill with its own repository, such as SimplySay, is never copied here. It gets a section in README.md and a line in `no-frills-skills.mjs`, which runs its own setup.
 - No private information: projects, paths, people, e-mail addresses, chats, or spending.

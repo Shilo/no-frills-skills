@@ -4,6 +4,7 @@
   "private": true,
   "description": "Less to manage, more work done. Simple skills that make AI agents easier to work with.",
   "license": "MIT",
+  "homepage": "https://shilo.github.io/no-frills-skills/",
   "repository": "github:Shilo/no-frills-skills",
   "type": "module",
   "bin": "no-frills-skills.mjs",

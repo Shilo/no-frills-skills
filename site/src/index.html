@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{home}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{home}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{home}}preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B2550">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Set before the first paint, so that nothing jumps. Without the scripts the page is plain, in English, and complete.
+  window.site = { repo: "{{repo}}", locales: "{locales}" }
+  const html = document.documentElement
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) html.classList.add('frilled')
+  let saved
+  try { saved = localStorage.getItem('no-frills-language') } catch {}
+  if (!/^en/.test(saved || navigator.language)) html.classList.add('switching')
+  setTimeout(() => window.site.ready || html.classList.remove('frilled', 'switching'), 3000)
+</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#skills" data-t="ui.skip">{{ui.skip}}</a>
+<div class="hero">
+  <header class="top">
+    <a class="logo" href="#"><img src="logo-dark.svg" width="217" height="40" alt="No Frills Skills"></a>
+    <button class="language" type="button" popovertarget="languages" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 4 6 4 9.5s-1 6.5-4 9.5c-3-3-4-6-4-9.5s1-6.5 4-9.5Z"/></svg>
+      <span class="hidden" data-t="ui.language">{{ui.language}}</span>
+      <span class="name"></span><span class="short" aria-hidden="true"></span>
+      <svg class="chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    </button>
+    <div class="languages" id="languages" popover></div>
+    <a class="github" href="{{repo}}" aria-label="{{ui.source}}" title="{{ui.source}}" data-t-label="ui.source">{{icon}}</a>
+  </header>
+  <main class="stage" id="stage">
+    <div class="middle">
+      {{headline}}
+      {{about}}
+      <div class="actions">{{install}}</div>
+    </div>
+  </main>
+  <div class="use">{{use}}</div>
+</div>
+<nav class="bar" aria-label="{{ui.sections}}" data-t-label="ui.sections">
+  <ul>
+{{links}}
+  </ul>
+  <button class="next" type="button" aria-label="{{ui.more}}" title="{{ui.more}}" data-t-label="ui.more" hidden><svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></button>
+</nav>
+<div id="skills">
+{{skills}}
+</div>
+{{sections}}
+<footer class="foot"><div class="wrap">
+<img src="logo-dark.svg" width="260" height="48" alt="No Frills Skills" loading="lazy">
+<div class="more">{{footer}}</div>
+<a class="github" href="{{repo}}" aria-label="{{ui.source}}" title="{{ui.source}}" data-t-label="ui.source">{{icon}}</a>
+</div></footer>
+<div class="hidden" role="status" id="status"></div>
+</body>
+</html>
