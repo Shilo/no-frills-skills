@@ -1,13 +1,24 @@
 # agent-skills
 
-Skills for AI agents and the research behind them. Read docs/workflow.md first.
+Small skills that a person uses without learning anything. They say what they want, and the skill gives the best result at the lowest cost that reaches it.
 
-- One folder for each skill: `skills/<name>/SKILL.md`, name and folder are the same. `SKILL.md` holds the steps and stays below 300 words. Give a goal, not a procedure, and leave room to think. What only one step needs is a file beside it, which that step names.
-- Model names, efforts, and prices age fast. Change them only with a source or a trial, and write the date.
-- A rule in a skill needs a reason in docs/. Remove a rule that changes nothing.
-- The user must never have to choose a model, a skill, or a step. One entry for all: a new skill is called by `crew`, not by the user.
-- Prefer deleting to adding. At most one new skill for a real need that came up three times.
-- Never put secrets, e-mail addresses, private chat texts, or names of people into this repository.
-- Keep research anonymous. Publish only general case descriptions and aggregate measurements.
+## Write a skill
+
+- **Say as little as possible.** Each sentence costs tokens in every run and takes room from the agent's own ideas. Try the skill without the sentence. Keep it only if the result gets worse.
+- **Leave out what a strong model does anyway,** such as asking when something is unclear or showing a plan.
+- **Give the goal, not the procedure.** Use steps only where the order matters, and make each one checkable.
+- **Use words that models know well.** "KISS and YAGNI" says more than a paragraph. Say what to do, not what to avoid.
+- **Load only what is needed.** `SKILL.md` stays below 300 words. What only some requests need is a file beside it, and one sentence says when to open it.
+- **The user chooses nothing.** No model, option, or step to know. The skill starts by itself, understands plain words, and calls other skills if it needs them.
+- **Extend before you add.** A small change to a skill beats a new skill or a new option.
+- **Name it for what it does,** in one common word. The description says when to use it, because it is loaded in every session.
+- **No version numbers of models.** They age. Name the model and take the newest.
+
+## Before you commit
+
+- Let a model of another provider challenge the change, and challenge its findings back. Prefer deleting to adding.
+- Write the reason into [docs/decisions.md](docs/decisions.md), with the trial or source. Say when something was not tested.
+- README.md is for people who use the skills: for each skill one section with the practical use and a tiny example, no inner workings.
+- `node tools/install.mjs --check` must pass.
+- No private information: projects, paths, people, e-mail addresses, chats, or spending.
 - American English, short sentences, no em dashes. Conventional Commits.
-- Check an existing installation after a change: `node tools/install.mjs --check` (each skill has a name and a description, is linked, and the global rule is there).
