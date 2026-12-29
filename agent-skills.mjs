@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+// Installs the skills of this repository for all agents, adds the line that starts crew by itself, and runs the setup of skills with an own repository.
+import { spawnSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.dirname(fileURLToPath(import.meta.url))
+const own = fs.readdirSync(path.join(root, 'skills'))
+// Skills with an own repository and an own setup, which knows setup, status, and remove.
+const others = { simplysay: 'github:Shilo/SimplySay' }
+const all = [...own, ...Object.keys(others)]
+
+const [action, ...wanted] = process.argv.slice(2)
+if (!['setup', 'status', 'remove'].includes(action) || wanted.some((name) => !all.includes(name))) {
+  console.error(`Usage: agent-skills setup|status|remove [skill...]\nSkills: ${all.join(', ')}. Without a name: all.`)
+  process.exit(1)
+}
+const names = wanted.length ? wanted : all
+
+const claude = process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), '.claude')
+const codex = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex')
+// Claude Code reads the first folder. Codex, OpenCode, and many others read the second one.
+const folders = [path.join(claude, 'skills'), path.join(os.homedir(), '.agents', 'skills')]
+// OpenCode reads the rules of Claude Code, too.
+const ruleFiles = [path.join(claude, 'CLAUDE.md'), path.join(codex, 'AGENTS.md')]
+const rules = {
+  crew: 'Before you start a request of the user that is more than a quick question or a tiny edit, use the skill `crew`. Not if you are a delegate or subagent with a brief.',
+}
+// In a clone the skills are linked, so that a change counts at once. A package from npx lies in a cache that disappears, so it copies.
+const isClone = fs.existsSync(path.join(root, '.git'))
+const MARK = '.from-agent-skills'
+let failed = false
+
+for (const name of names) {
+  if (others[name]) {
+    console.log(`\n${name}:`)
+    const run = spawnSync(`npx -y --allow-git=root ${others[name]} ${action}`, { shell: true, stdio: 'inherit' })
+    if (run.status) failed = true
+    continue
+  }
+  for (const folder of folders) placeSkill(name, folder)
+  if (rules[name]) for (const file of ruleFiles) placeRule(rules[name], file)
+}
+if (action === 'setup' && !failed) console.log('\nDone. Start a new session of your agent.')
+process.exitCode = failed ? 1 : 0
+
+function placeSkill(name, folder) {
+  const source = path.join(root, 'skills', name)
+  const target = path.join(folder, name)
+  const stat = fs.lstatSync(target, { throwIfNoEntry: false })
+  const isLink = !!stat?.isSymbolicLink()
+  const isOurs = isLink ? path.resolve(folder, fs.readlinkSync(target)) === path.resolve(source) : fs.existsSync(path.join(target, MARK))
+  if (stat && !isOurs) {
+    failed = true
+    return console.error(`${target}: needs an action, something else has this name. It was left alone`)
+  }
+  if (action !== 'status' && stat) {
+    if (isLink) fs.unlinkSync(target)
+    else fs.rmSync(target, { recursive: true })
+  }
+  if (action === 'setup') {
+    fs.mkdirSync(folder, { recursive: true })
+    if (isClone) fs.symlinkSync(source, target, 'junction')
+    else {
+      fs.cpSync(source, target, { recursive: true })
+      fs.writeFileSync(path.join(target, MARK), 'Made by agent-skills setup, which replaces this folder.\n')
+    }
+  }
+  report(target, fs.existsSync(path.join(target, 'SKILL.md')))
+}
+
+function placeRule(rule, file) {
+  const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''
+  const has = text.split(/\r?\n/).includes(rule)
+  if (action === 'setup' && !has) {
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, `${rule}\n${text}`)
+  }
+  // Only our own line goes. Everything else in the file stays byte for byte.
+  if (action === 'remove' && has) {
+    const start = text.indexOf(rule)
+    fs.writeFileSync(file, text.slice(0, start) + text.slice(start + rule.length).replace(/^\r?\n/, ''))
+  }
+  report(`${file} (rule)`, fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes(rule))
+}
+
+function report(place, isThere) {
+  console.log(`${place}: ${isThere ? 'installed' : 'not installed'}`)
+  if (isThere === (action === 'remove')) failed = true
+}

@@ -4,6 +4,8 @@ Newest first. Each with its reason and what would change it.
 
 ## 2026-12-29
 
+- **One command and one text to paste install everything.** `npx` runs `agent-skills.mjs` straight from GitHub, so nobody needs a clone. The text for agents also covers agents that the command does not know. It copies the skills, because the cache of npx disappears, and marks its copies, so that an update never deletes a folder of somebody else. In a clone it still links.
+- **SimplySay is installed from its own repository.** The setup runs the setup of SimplySay. A copy or a Git submodule here would grow old or bring its whole website along.
 - **No version numbers in the skill.** T3 Code lists the models with their exact names and options, so the leader takes the newest version of each name. Before, four lines with fixed names had to be changed by hand for each new version. The risk: a new version can be better or worse in its role than the one we tried (Opus 5.6, Astra 6.3, Sol 6.2, DeepSeek 4.1 Flash).
 - **The council is its own short file, opened by one sentence in step 3.** Load the extra instructions only for decisions that need independent drafts. The models stay named, because the chooser decided the quality in our trial (72 points with Sol, 53 with Opus).
 - **"Big choice" is now the council, and the user can wish for it.** Same way as before (blind drafts, a fresh model chooses, no blending), but also for designs, where one model alone tends to give the usual AI look. Each model gets its own direction, and only the chosen draft is finished, which keeps the cost low. It still starts by itself only when several good ways would each take days to undo. Sol high challenged it: the wish now counts before the shortcut for small work, and all variants that the user asked for are delivered. Not taken: Astra medium for the drafts, because a council is for the best result and the difference is about $0.35 for each plan. Sol as chooser of designs is not tested. It judges against the brief, because our trials showed that opinions follow the own family, but checkable points do not.
@@ -28,5 +30,4 @@ Newest first. Each with its reason and what would change it.
 - **DeepSeek only reads and lists.** It is nearly free, but it missed the faults that span files and missed part of a build task.
 - **No agent only for git.** Starting it costs more than the work.
 - **One review round and one check of the repairs.** Almost all further findings are true and harmless.
-- **The install tool links, it does not copy.** One source, and a change counts at once. It never touches a folder that is not its own.
 - **Ideas from other repositories are rewritten, not copied.** Several council skills have no license.

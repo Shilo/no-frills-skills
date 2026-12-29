@@ -1,0 +1,12 @@
+{
+  "name": "shilo-agent-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent skills worth having in every session.",
+  "license": "MIT",
+  "repository": "github:Shilo/agent-skills",
+  "type": "module",
+  "bin": "agent-skills.mjs",
+  "files": ["skills"],
+  "engines": { "node": ">=20" }
+}
