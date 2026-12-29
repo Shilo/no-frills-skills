@@ -1,4 +1,9 @@
-# No Frills Skills
+<h1 align="center" id="no-frills-skills">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artwork/logo-dark.svg">
+    <img src="docs/brand/artwork/logo.svg" width="360" alt="No Frills Skills">
+  </picture>
+</h1>
 
 **Less to manage, more work done.** Simple skills that make AI agents easier to work with.
 
@@ -65,6 +70,6 @@ It is always on. The setup installs it from its own repository, [Shilo/SimplySay
 
 ## More
 
-[Research and our own trials](docs/research/README.md) · [Decisions](docs/decisions.md) · [Write a skill](AGENTS.md)
+[Research and our own trials](docs/research/README.md) · [Decisions](docs/decisions.md) · [Write a skill](AGENTS.md) · [Logos and icons](docs/brand.md)
 
 MIT License. Inspired by [mattpocock/skills](https://github.com/mattpocock/skills) and [t3dotgg/tstack](https://github.com/t3dotgg/tstack).
