@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 const root = path.dirname(fileURLToPath(import.meta.url))
 const own = fs.readdirSync(path.join(root, 'skills'))
 // Skills with an own repository and an own setup, which knows setup, status, and remove.
-const others = { simplysay: 'github:Shilo/SimplySay' }
+const others = { simplysay: { title: 'SimplySay', source: 'github:Shilo/SimplySay' } }
 const all = [...own, ...Object.keys(others)]
 
 const [action, ...wanted] = process.argv.slice(2)
@@ -37,11 +37,12 @@ let failed = false
 
 for (const name of names) {
   if (others[name]) {
-    console.log(`\n${name}:`)
-    const run = spawnSync(`npx -y --allow-git=root ${others[name]} ${action}`, { shell: true, stdio: 'inherit' })
+    console.log(`\n${others[name].title}, from its own repository:`)
+    const run = spawnSync(`npx -y --allow-git=root ${others[name].source} ${action}`, { shell: true, stdio: 'inherit' })
     if (run.status) failed = true
     continue
   }
+  console.log(`\n${name[0].toUpperCase()}${name.slice(1)}:`)
   for (const folder of folders) placeSkill(name, folder)
   if (rules[name]) for (const file of ruleFiles) placeRule(rules[name], file)
 }
