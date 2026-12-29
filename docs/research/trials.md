@@ -129,7 +129,9 @@ The photo tool again, and a small job: a file with two short game ideas. Most ru
 
 Opening Crew was not enough. Of the two DeepSeek runs with the second line, one wrote code without the plan check. Step 4 now says that own care or tests do not replace it. In the next two runs, one opened only `CHALLENGE.md`, which did not say how to start another provider, so it now links `TEAM.md`. In the last two runs, both found the tools and wrote no code first. One ran on until Sol high had its plan, the other was stopped while it planned.
 
-Then Sol and DeepSeek each ran the photo tool to the end with the final text, told not to use Claude. Each had the other check the plan before any code and the result after it, sent the repairs back once, and stopped. All tests passed, and a sort and undo by hand with two photos of the same name lost nothing. Sol needed 11 minutes and 285 lines, DeepSeek 19 minutes and 1,098 lines for the same job, because it repaired rare faults too. Opus did not check with the final text.
+Then Sol and DeepSeek each ran the photo tool to the end with the final text, told not to use Claude. Each had the other check the plan before any code and the result after it, sent the repairs back once, and stopped. All tests passed, and a sort and undo by hand with two photos of the same name lost nothing. Sol needed 11 minutes and 285 lines, DeepSeek 19 minutes and 1,098 lines for the same job, because it repaired rare faults too.
+
+Two short runs with Opus followed, stopped after the plan check. Opus medium as leader kept Crew closed for the game ideas, opened it for a script that deletes duplicate files, and gave the plan to Sol high before any code. Opus high as checker of a Sol plan for the same script found a real gap: Windows copies keep the date of the original, so the plan would have missed most duplicates. It also named two checks to remove.
 
 ## Limits
 
