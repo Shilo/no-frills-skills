@@ -36,13 +36,13 @@ def preview():
       <clipPath id="corners"><rect width="256" height="256" rx="56"/></clipPath>
       <rect width="1280" height="640" fill="#F8F6EF"/>
       <circle cx="1280" cy="320" r="378" fill="#1F8BFF"/>
-      <g transform="translate(70.5 217) scale(.44)">{shapes("artwork/logo.svg")}</g>
+      <g transform="translate(66.5 224.5) scale(.505)">{shapes("artwork/logo.svg")}</g>
       <g transform="translate(829 161) scale(1.24)" clip-path="url(#corners)">{shapes("icons/icon.svg")}</g>
     </svg>"""
     run(
         [
             "magick", "RSVG:-", "-font", FONT.as_posix(), "-pointsize", "37", "-fill", "#1B2550",
-            "-annotate", "+200+401", TAGLINE, "-strip", "PNG24:preview.png",
+            "-annotate", "+74+401", TAGLINE, "-strip", "PNG24:preview.png",
         ],
         cwd=BRAND,
         input=svg.encode(),
@@ -52,8 +52,8 @@ def preview():
 
 def main():
     for name, size in [
-        ("logo", "3188x512"),
-        ("stacked", "1832x1024"),
+        ("logo", "2772x512"),
+        ("stacked", "1548x840"),
         ("symbol", "1024x1024"),
     ]:
         for suffix in ("", "-dark"):

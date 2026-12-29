@@ -1,7 +1,7 @@
 <h1 align="center" id="no-frills-skills">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artwork/logo-dark.svg">
-    <img src="docs/brand/artwork/logo.svg" width="360" alt="No Frills Skills">
+    <img src="docs/brand/artwork/logo.svg" width="340" alt="No Frills Skills">
   </picture>
 </h1>
 

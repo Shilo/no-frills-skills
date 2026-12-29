@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="No Frills Skills">
   <title>No Frills Skills</title>
   <rect width="32" height="32" rx="7" fill="#1B2550"/>
-  <path fill="#FFFFFF" d="M7 6H12A8 8 0 0 1 20 14V23A3 3 0 0 1 14 23V14A2 2 0 0 0 12 12H10V23A3 3 0 0 1 4 23V9A3 3 0 0 1 7 6Z"/>
-  <circle fill="#1F8BFF" cx="25" cy="22.5" r="3.5"/>
+  <path fill="#FFFFFF" d="M6 7H11A7 7 0 0 1 18 14V23A2 2 0 0 1 14 23V14A3 3 0 0 0 11 11H8V23A2 2 0 0 1 4 23V9A2 2 0 0 1 6 7Z"/>
+  <circle fill="#1F8BFF" cx="24" cy="21" r="4"/>
 </svg>

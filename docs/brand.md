@@ -10,11 +10,10 @@ All logos have transparent backgrounds. The previews follow your theme. Choose t
 | --- | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="brand/artwork/logo-dark.svg"><img src="brand/artwork/logo.svg" width="220" alt="No Frills Skills horizontal logo"></picture> | README headers, navigation bars, and footers | Dark background [SVG](brand/artwork/logo-dark.svg) · [PNG](brand/artwork/logo-dark.png)<br>Light background [SVG](brand/artwork/logo.svg) · [PNG](brand/artwork/logo.png) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="brand/artwork/stacked-dark.svg"><img src="brand/artwork/stacked.svg" width="160" alt="No Frills Skills stacked logo"></picture> | Cards and narrow spaces | Dark background [SVG](brand/artwork/stacked-dark.svg) · [PNG](brand/artwork/stacked-dark.png)<br>Light background [SVG](brand/artwork/stacked.svg) · [PNG](brand/artwork/stacked.png) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="brand/artwork/wordmark-dark.svg"><img src="brand/artwork/wordmark.svg" width="190" alt="No Frills Skills wordmark"></picture> | Places that already show the symbol | Dark background [SVG](brand/artwork/wordmark-dark.svg)<br>Light background [SVG](brand/artwork/wordmark.svg) |
 
 ## Icons
 
-The app icon has its own ink blue background. The symbol is transparent. The favicon has a thicker letter and a larger dot, so it stays clear in a browser tab.
+The app icon has its own ink blue background. The symbol is transparent. The favicon has its own drawing, so it stays clear in a browser tab.
 
 | Preview | Best for | Download |
 | --- | --- | --- |
@@ -39,11 +38,11 @@ GitHub shows this 1280 × 640 image when someone shares a link to the repository
 
 ## Usage guidelines
 
-- Write **No Frills Skills** as three words with three capital letters. Use `no-frills-skills` for the repository and the command.
-- Leave at least the width of the blue period clear around the artwork.
+- Write **No Frills Skills** as three words with three capital letters, and without the period in a text. Use `no-frills-skills` for the repository and the command.
+- Leave at least half the width of the blue period clear around the artwork.
 - Keep the proportions and colors intact. Don't stretch, rotate, recolor, or add effects to the artwork.
 - Use a plain background with enough contrast. On dark surfaces, use the `-dark` files. Their strokes are a little thinner, because white looks heavier on dark.
-- Keep the horizontal logo at least 140 px wide, the stacked logo and wordmark 110 px, and the symbol 16 px.
+- Keep the horizontal logo at least 140 px wide, the stacked logo 110 px, and the symbol 16 px.
 - Don't use the artwork as your own mark or suggest that No Frills Skills endorses or sponsors your project.
 
 No Frills Skills uses the [MIT license](../LICENSE).
@@ -52,9 +51,9 @@ No Frills Skills uses the [MIT license](../LICENSE).
 
 ## Maintaining the brand artwork
 
-The symbol is a plain "n" with a period: only what you need, and nothing after it. It shows no single skill, so it still fits when more skills follow. See [all eight ideas](brand/ideas.png) that were compared.
+The logo says "no frills, period". Its first letter is the symbol, and the name ends with the blue period. The symbol alone is that "n" with the same period. It shows no single skill, so it still fits when more skills follow. The period is twice as wide as the strokes, because it carries the meaning. See [the twelve drafts](brand/ideas.png) that were compared. Number 1 was chosen, with a larger period.
 
-SimplySay is the sister product. Both use the same line thickness, lettering, dot, and preview layout. The letter, the place of the dot, and the colors differ, so nobody confuses them.
+SimplySay is the sister product. Both use the same lettering, a colored dot, and the same preview layout. The letter, the place of the dot, and the colors differ, so nobody confuses them.
 
 The SVG files are the masters. The lettering uses custom outlines and needs no installed font. After you change an SVG, make the PNG files again with the [export script](../tools/export-brand.py). Run it from the repository root on Windows, with Python 3.9+ and ImageMagick 7 with librsvg. Only the tagline in the social preview needs a font, Segoe UI, which is part of Windows.
 

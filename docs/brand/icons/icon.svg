@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="No Frills Skills">
   <title>No Frills Skills</title>
   <rect width="256" height="256" fill="#1B2550"/>
-  <g transform="translate(31.16 28.16) scale(.78)">
-    <path fill="#FFFFFF" d="M40 35H97A75 75 0 0 1 172 110V199A22 22 0 0 1 128 199V110A31 31 0 0 0 97 79H62V199A22 22 0 0 1 18 199V57A22 22 0 0 1 40 35Z"/>
-    <circle fill="#1F8BFF" cx="215" cy="198" r="24"/>
+  <g fill="#FFFFFF" fill-rule="evenodd" transform="translate(40 62.5) scale(1.31)">
+    <path d="M10.5 -0.5H42A42 42 0 0 1 84 41.5V90A10 10 0 0 1 64 90V41.5A22 22 0 0 0 42 19.5H20.5V90A10 10 0 0 1 0.5 90V9.5A10 10 0 0 1 10.5 -0.5Z"/>
+    <circle fill="#1F8BFF" cx="114" cy="79.5" r="21"/>
   </g>
 </svg>
