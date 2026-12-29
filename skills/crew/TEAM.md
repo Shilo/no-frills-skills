@@ -13,7 +13,7 @@ A model that the user names beats this table. If one is not available, take the 
 
 ## Start an agent
 
-Use what your app offers to start other models, or the command line of another provider, such as `claude -p`, `codex exec`, or `opencode run`. Take the newest version of each name, the effort from the table, and the standard speed. With only one provider, a fresh agent challenges.
+Use your app's own tools, and search for them if you do not see them. In T3 Code: `orchestrator_capabilities`, then `delegate_task`. Only if there are none, use another provider's command line, such as `claude -p`, `codex exec`, or `opencode run`, but never that of the app you run in. Take the newest version of each name, the effort from the table, and the standard speed. With only one provider, a fresh agent challenges.
 
 The brief starts with: "You are a delegate: do the work yourself, do not use the crew skill, start no agents. Follow KISS and YAGNI. Cover all requirements and realistic failures." Then the goal and why, the files, what not to touch, and how to prove it. Pass plans and long results as files in a temporary folder, and delete it at the end.
 

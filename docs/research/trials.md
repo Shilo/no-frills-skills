@@ -104,6 +104,20 @@ Then two judges, Sol high and Opus high, read all patches without names and look
 
 Sol medium received a short data management request. It chose Astra to plan, implemented the change, requested challenges to both plan and code, and reported in five sentences. All 16 tests passed. Four workflow problems prompted changes to reviewer independence, reviewer selection, reporting of skipped checks, and scope control. A dry run with six more requests showed that a draft author could judge its own work. A third model now chooses. The revised workflow and its Opus check have yet to complete a full trial.
 
+## Trial 5: does the leader use its tools, 2026-12-29
+
+The same request each time, in T3 Code, without a word about Crew: a small tool that sorts photos, with preview and undo, that must never lose a photo.
+
+| Run | Leader | What happened | Change |
+|---|---|---|---|
+| 1 | Sol medium | Started Crew, called the job small, used no other model | Small only if no mistake could lose data, money, or access |
+| 2 | Sol medium | Opus high checked plan and result and found a real fault. Sol built before the plan check was back | Wait for each answer |
+| 3 | DeepSeek high | Skipped the plan check. Sol high found serious faults, then a third round began. Stopped by hand | One look at the repairs, then stop |
+| 4 | DeepSeek high | Did not search for the tools of the app and ran `opencode models`, which restarted OpenCode. Stopped by hand | Tools of the app first, never its own command line |
+| 5 | DeepSeek high | Found the tools, listed the models once, and had the plan checked by Sol high before it wrote code | None |
+
+One run for each text, so this shows that it can work, not how often. Sol did not run again with the last text.
+
 ## Limits
 
 - Repositories in TypeScript, PHP, and Rust, limited stylistic variety. No frontend taste, no long session.

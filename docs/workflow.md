@@ -23,7 +23,7 @@ Read on 2026-12-29.
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Tiny, clear skills that call each other | The user must know and call each skill (one of them only explains the others). One model checks itself |
 | [obra/superpowers](https://github.com/obra/superpowers) | Starts by itself | Heavy: about 23,500 words, single skills up to 3,200 |
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Another model reviews, in at most three rounds | Its council repeats rounds until the score is high enough. The user must call it |
-| This one | Starts by itself, short, each step by its best model, checked by another provider | Its new form was not measured on a full job yet |
+| This one | Starts by itself, short, each step by its best model, checked by another provider | Tried on few full jobs so far |
 
 ## Why these models
 

@@ -13,7 +13,7 @@ The skills that belong in every session of every agent. Small, and a person uses
 - **Only what helps in every session belongs here.** A skill for one kind of project gets its own repository.
 - **Extend before you add.** A small change to a skill beats a new skill or a new option.
 - **Name it for what it does,** in one common word. The description says when to use it, because it is loaded in every session.
-- **Any agent, any app.** Name no app that the skill needs. Say what to do, and let the agent use the tools that it has.
+- **Any agent, any app.** No skill needs a certain app. Say what to do first, and name the tools of an app only as an example.
 - **No version numbers of models.** They age. Name the model and take the newest.
 
 ## Before you commit
