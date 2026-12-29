@@ -16,7 +16,7 @@ Set up the Shilo Agent Skills on this computer, so that they load in every new s
 
 1. Run: npx -y --allow-git=root github:Shilo/agent-skills setup
 2. Finish every line marked "needs an action" that you can. Ask me before you change anything I wrote or install other software.
-3. If you are not Claude Code, Codex, or OpenCode: make sure that you can find the skill `crew` in ~/.agents/skills. If not, copy its folder into your own skills folder. Then add this line to your own global instructions: Before you start a request of the user that is more than a quick question or a tiny edit, use the skill `crew`. Not if you are a delegate or subagent with a brief.
+3. If you are not Claude Code, Codex, OpenCode, or Gemini CLI: make sure that you can find the skill `crew` in ~/.agents/skills. If not, copy its folder into your own skills folder. Then add this line to your own global instructions: Before you start a request of the user that is more than a quick question or a tiny edit, use the skill `crew`. Not if you are a delegate or subagent with a brief.
 4. Tell me which agents are ready, what I still need to do, and what to restart.
 ```
 

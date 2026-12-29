@@ -25,6 +25,8 @@ const codex = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex')
 const folders = [path.join(claude, 'skills'), path.join(os.homedir(), '.agents', 'skills')]
 // OpenCode reads the rules of Claude Code, too.
 const ruleFiles = [path.join(claude, 'CLAUDE.md'), path.join(codex, 'AGENTS.md')]
+const gemini = path.join(os.homedir(), '.gemini')
+if (fs.existsSync(gemini)) ruleFiles.push(path.join(gemini, 'GEMINI.md'))
 const rules = {
   crew: 'Before you start a request of the user that is more than a quick question or a tiny edit, use the skill `crew`. Not if you are a delegate or subagent with a brief.',
 }
