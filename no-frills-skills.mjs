@@ -10,23 +10,25 @@ const root = path.dirname(fileURLToPath(import.meta.url))
 const own = fs.readdirSync(path.join(root, 'skills'))
 // Skills with an own repository and an own setup, which knows setup, status, and remove.
 const others = { simplysay: { title: 'SimplySay', source: 'github:Shilo/SimplySay' } }
-const all = [...own, ...Object.keys(others)]
+// The others go first, because their setup can create the folder of an agent that our start line also needs.
+const all = [...Object.keys(others), ...own]
 
 const [action, ...wanted] = process.argv.slice(2)
 if (!['setup', 'status', 'remove'].includes(action) || wanted.some((name) => !all.includes(name))) {
   console.error(`Usage: no-frills-skills setup|status|remove [skill...]\nSkills: ${all.join(', ')}. Without a name: all.`)
   process.exit(1)
 }
-const names = wanted.length ? wanted : all
+const names = all.filter((name) => !wanted.length || wanted.includes(name))
+// Undo in the opposite order, so that nothing is left behind.
+if (action === 'remove') names.reverse()
 
 const claude = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude')
 const codex = process.env.CODEX_HOME || path.join(os.homedir(), '.codex')
 // Claude Code reads the first folder. Codex, OpenCode, and many others read the second one.
 const folders = [path.join(claude, 'skills'), path.join(os.homedir(), '.agents', 'skills')]
 // Other agents add the line themselves, see the end of setup.
-const ruleFiles = [path.join(claude, 'CLAUDE.md'), path.join(codex, 'AGENTS.md')]
 const gemini = path.join(os.homedir(), '.gemini')
-if (fs.existsSync(gemini)) ruleFiles.push(path.join(gemini, 'GEMINI.md'))
+const ruleFiles = () => [path.join(claude, 'CLAUDE.md'), path.join(codex, 'AGENTS.md'), ...(fs.existsSync(gemini) ? [path.join(gemini, 'GEMINI.md')] : [])]
 // The line that makes a skill start by itself. A skill without a line starts by its description or when the user calls it.
 const rules = {
   crew: 'If a mistake in your work, or in what you build, could lose data, money, or access, always use the skill `crew` first, even if the job looks easy. Use it also before work that needs a plan, different skills, a second opinion, or several variants. Not for questions or small, clear, safe jobs, and not if you are a delegate or subagent with a brief.',
@@ -49,7 +51,7 @@ for (const name of names) {
   }
   console.log(`\n${name[0].toUpperCase()}${name.slice(1)}:`)
   for (const folder of folders) placeSkill(name, folder)
-  if (rules[name]) for (const file of ruleFiles) placeRule(rules[name], oldRules[name] ?? [], file)
+  if (rules[name]) for (const file of ruleFiles()) placeRule(rules[name], oldRules[name] ?? [], file)
 }
 if (action === 'setup') {
   const lines = names.map((name) => rules[name]).filter(Boolean)
