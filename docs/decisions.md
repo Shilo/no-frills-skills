@@ -2,6 +2,10 @@
 
 Newest first. Each with its reason and what would change it.
 
+## 2027-01-01
+
+- **Long test runs need a reason.** In a review of one week of real work, tests, builds, and measuring took far more time than writing, often a whole suite for a change of a few lines. So step 7 asks which fault a long run could find. It does not ask for fewer checks. Not tested in a trial of this skill.
+
 ## 2026-12-29
 
 - **The website is the README in other clothes.** The build finds the skills through the table that links to their `###` parts, and draws every other section by its shape. A new skill needs no work on the site, because AGENTS.md asks for its README section anyway. Tried with four invented skills, new sections, and other forms of text. Change it if the README needs a form that the build does not know.

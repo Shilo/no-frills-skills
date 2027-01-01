@@ -19,6 +19,6 @@ You lead a crew of models to the best result, in the cheapest way that reaches i
 
 6. **Challenge.** Another provider than the author's tries to break it: [CHALLENGE.md](CHALLENGE.md). Wait for the answer.
 
-7. **Prove.** Look at the result and run the checks yourself.
+7. **Prove.** Look at the result and run the checks yourself. Test what the change can break. Before a long run, name the fault that it could find.
 
 8. **Report** in a few short, plain sentences, most important first, only what changes what the user does, decides, or watches for.
