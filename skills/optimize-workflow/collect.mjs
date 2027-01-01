@@ -16,7 +16,7 @@ if (!o.files.length || !o.out) stop("Name at least one log, folder, or repositor
 const [from, to] = period({ ...o, days: o.days ?? 14 }), SILENT = 15 * MIN, LONGEST = HOUR, salt = randomBytes(16);
 const KINDS = [...[o.kind ?? []].flat().map((k) => [k.slice(0, k.indexOf("=")), new RegExp(k.slice(k.indexOf("=") + 1), "i")]),
   ["uploads and releases", /\b(deploy|publish|release|upload|rsync|scp|sftp)/i], ["browser and end-to-end tests", /playwright|cypress|puppeteer|selenium|webdriver|wdio|\be2e|e2e\b|end-to-end|browsers?[-:. ]?tests?|tests?[-:. ]?browsers?/i],
-  ["other tests", /(?<!la)test|spec\b|jest|mocha/i], ["checks without tests", /lint|check(?!out|-ignore|-ref)|verify|phpstan|mypy|ruff|prettier|clippy/i],
+  ["other tests", /(?<!la)test(?!-(path|connection|json)\b)|spec\b|jest|mocha/i], ["checks without tests", /lint|check(?!out|-ignore|-ref)|verify|phpstan|mypy|ruff|prettier|clippy/i],
   ["builds and installs", /build|compile|\b(tsc|webpack|vite|make|cmake|gradle|mvn|msbuild|install|ci)\b/i], ["own scripts", /^(node|deno|bun|python\d?|py|ruby|perl|php|bash|sh|pwsh|powershell)\b/i],
   ["version control", /^(git|gh|glab|svn|hg|jj)\b/i],
   ["reading", /^(cat|sed|awk|rg|grep|ls|head|tail|find|wc|pwd|jq|sort|diff|stat|du|tree|type|dir|get-\w+|select-\w+|test-path)\b/i]];

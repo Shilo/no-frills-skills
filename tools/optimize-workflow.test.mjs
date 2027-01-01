@@ -157,11 +157,11 @@ test("a missing source leaves an earlier collection as it is", () => {
 });
 
 test("browser tests, other tests, and checks count apart, and a kind of your own sees the whole command", () => {
-  const commands = ["npx playwright test cart", "npm run test:e2e", "npm test -- e2e/cart.spec.ts", "node --test shop.browser.test.js", "npm test", "pytest tests/cart.py", "npm run lint", "node queue.mjs --tabs 3 'npm test'", "cat e2e/notes.txt", "git checkout main", "npx playwright install chromium", "npx tsc --noEmit", "python -m pytest"];
+  const commands = ["npx playwright test cart", "npm run test:e2e", "npm test -- e2e/cart.spec.ts", "node --test shop.browser.test.js", "npm test", "pytest tests/cart.py", "npm run lint", "node queue.mjs --tabs 3 'npm test'", "cat e2e/notes.txt", "git checkout main", "npx playwright install chromium", "npx tsc --noEmit", "python -m pytest", "Test-Path dist"];
   const rows = commands.flatMap((cmd, i) => [{ time: T / 1000 + i * 120, cwd: "/w/shop", call_id: `call-kind${i}`, name: "shell", arguments: { cmd } }, { time: T / 1000 + i * 120 + 60, call_id: `call-kind${i}`, type: "result" }]);
   const out = join(dir, "kinds.jsonl"); run("collect", save("kinds-log.jsonl", rows), "--out", out, "--to", "2030-01-03", "--kind", "tests in tabs=queue.*--tabs", "--kind", "browser and end-to-end tests=npm run shop-tour");
   const browser = "browser and end-to-end tests", other = "other tests";
-  assert.deepEqual(read(out).filter((e) => !/^(thinking|waiting)/.test(e.kind)).map((e) => e.kind), [browser, browser, browser, browser, other, other, "checks without tests", "tests in tabs", "reading", "version control", "builds and installs", "checks without tests", other]);
+  assert.deepEqual(read(out).filter((e) => !/^(thinking|waiting)/.test(e.kind)).map((e) => e.kind), [browser, browser, browser, browser, other, other, "checks without tests", "tests in tabs", "reading", "version control", "builds and installs", "checks without tests", other, "reading"]);
 });
 
 test("slow tests: kinds stay apart, skipped ones do not count, and a limit only warns", () => {
