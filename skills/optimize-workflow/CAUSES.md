@@ -8,6 +8,7 @@ Most come from reviews of many projects with AI agents. Waiting for a yes, slow 
 | Everything is green, but the person is unhappy | The checks measured something else than the wish | Write the wish down, and try exactly that by hand early |
 | Reviews go round and round | "Until nothing is found" never ends, and repairs bring new faults | Say what is good enough before the first review. Repair what a user can really meet. Go on while a round finds something serious, and keep every required review |
 | A small change runs all tests | Nobody can tell what it can break | Choose tests by the changed parts, and name the fault that a long run could find |
+| Tests were made faster before, and are slow again | Every change adds tests, nobody removes any, and nothing warns | [TESTS.md](TESTS.md): make the slowest faster, then a rule for new tests and a warning in the full run |
 | Finished changes wait for days | They wait for other changes or for a joint release, and each day makes their checks old | One owner from wish to done. Join small changes early, and check the joined state once |
 | One repair, one long remote run, again and again | The riskiest real step came last | Try that step first and alone, in a place where it can do no harm. Collect all failures before the next run |
 | Finished work waits for a yes | The approver hears of it late, gets too much at once, or nobody knows who decides | Smaller pieces, one named person and a stand-in, and the proof beside the request. Propose which yes a check could replace, and let its owner decide |

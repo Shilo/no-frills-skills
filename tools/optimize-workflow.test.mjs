@@ -155,3 +155,26 @@ test("a missing source leaves an earlier collection as it is", () => {
   assert.throws(() => run("collect", log, join(dir, "gone.jsonl"), "--out", out, "--to", "2030-01-03"));
   assert.equal(readFileSync(out, "utf8"), before);
 });
+
+test("browser tests, other tests, and checks count apart, and a kind of your own sees the whole command", () => {
+  const commands = ["npx playwright test cart", "npm run test:e2e", "npm test -- e2e/cart.spec.ts", "node --test shop.browser.test.js", "npm test", "pytest tests/cart.py", "npm run lint", "node queue.mjs --tabs 3 'npm test'", "cat e2e/notes.txt", "git checkout main", "npx playwright install chromium", "npx tsc --noEmit", "python -m pytest"];
+  const rows = commands.flatMap((cmd, i) => [{ time: T / 1000 + i * 120, cwd: "/w/shop", call_id: `call-kind${i}`, name: "shell", arguments: { cmd } }, { time: T / 1000 + i * 120 + 60, call_id: `call-kind${i}`, type: "result" }]);
+  const out = join(dir, "kinds.jsonl"); run("collect", save("kinds-log.jsonl", rows), "--out", out, "--to", "2030-01-03", "--kind", "tests in tabs=queue.*--tabs", "--kind", "browser and end-to-end tests=npm run shop-tour");
+  const browser = "browser and end-to-end tests", other = "other tests";
+  assert.deepEqual(read(out).filter((e) => !/^(thinking|waiting)/.test(e.kind)).map((e) => e.kind), [browser, browser, browser, browser, other, other, "checks without tests", "tests in tabs", "reading", "version control", "builds and installs", "checks without tests", other]);
+});
+
+test("slow tests: kinds stay apart, skipped ones do not count, and a limit only warns", () => {
+  const unit = join(dir, "unit.xml"), browser = join(dir, "browser.xml");
+  writeFileSync(unit, `<testsuites><testsuite name="sums" time="99"><testcase name="a &lt; b > c" time="0.5"/><testcase name="off" time="0"><skipped/></testcase></testsuite></testsuites>`);
+  writeFileSync(browser, `<testsuites><testsuite name="cart.spec"><testcase name="buys" time="1,200.5"><failure message="<testcase time='5'>"><![CDATA[<testcase name="no" time="7"/>]]></failure></testcase><testsuite name="inner"><testcase name='pays' time='90'/></testsuite><testcase name="leaves" time="3"/></testsuite></testsuites>`);
+  const text = run("slow-tests", `unit=${unit}`, `browser=${browser}`, "--limit", "browser=20m", "--limit", "unit=1s", "--before", `browser=${unit}`);
+  assert.match(text, /unit: 1 tests, 0\.5 s added up.*Not counted: 1/);
+  assert.match(text, /browser: 3 tests, 21\.6 min[\s\S]*Before: 1 tests, 0\.5 s[\s\S]*Failed: 1 tests, 20\.0 min[\s\S]*20\.0 min {2}cart\.spec: buys\n +1\.5 min {2}inner: pays\n +3\.0 s {2}cart\.spec: leaves/);
+  assert.ok(text.includes("sums: a < b > c") && /WARNING: browser/.test(text) && !/WARNING: unit/.test(text));
+  const skipped = join(dir, "skipped.xml"), py = join(dir, "py.xml");
+  writeFileSync(skipped, `<testsuite name="s"><testcase name="x" time="0"><skipped/></testcase></testsuite>`);
+  writeFileSync(py, `<testsuite name="pytest"><testcase classname="tests.cart" name="a" time="2"/><testcase classname="tests.pay" name="b" time="1"/></testsuite>`);
+  assert.match(run("slow-tests", `py=${py}`, `py=${skipped}`), /py: 2 tests[\s\S]*2\.0 s {2}tests\.cart: a/);
+  for (const bad of [["unit"], [`unit=${skipped}`], [`unit=${join(dir, "events.jsonl")}`], [`unit=${unit}`, "--limit", "unit=5"]]) assert.equal(spawnSync(process.execPath, [script("slow-tests"), ...bad]).status, 1);
+});

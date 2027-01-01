@@ -1,6 +1,6 @@
 ---
 name: optimize-workflow
-description: Use when somebody says that work, tests, builds, reviews, or releases take too long, asks where the time went, or when agents test, review, or complicate too much. Not for ordinary work, and not to make the product itself run faster.
+description: Use when somebody says that work, tests (unit, browser, end-to-end), builds, reviews, or releases take too long, asks where the time went, or when agents test, review, or complicate too much. Not for ordinary work, and not to make the product itself run faster.
 ---
 
 # Optimize the workflow
@@ -11,7 +11,7 @@ Shorten the way from a wish to its finished result for good. Be practical: enoug
 
 2. **Find the root** of the largest part. Do not move a thousand files faster, stop making them. [CAUSES.md](CAUSES.md) has common causes. Believe your numbers, not the list.
 
-3. **Remove it.** Start with what saves most for least effort, and delete a step rather than build a tool. If agents test or review too much, the project's rules often tell them to: change those with [PRACTICAL.md](PRACTICAL.md). If parallel agents overload a computer: [HEAVY-RUNS.md](HEAVY-RUNS.md).
+3. **Remove it.** Start with what saves most for least effort, and delete a step rather than build a tool. If agents test or review too much, the project's rules often tell them to: change those with [PRACTICAL.md](PRACTICAL.md). If tests of any kind are slow or too many: [TESTS.md](TESTS.md). If parallel agents overload a computer: [HEAVY-RUNS.md](HEAVY-RUNS.md).
 
    The project's rules, scripts, and tests are yours to change, also a rule that demands repeats. Ask only before you drop the last check for a real risk, or change who approves or owns something, or what a team, a customer, or the law requires.
 

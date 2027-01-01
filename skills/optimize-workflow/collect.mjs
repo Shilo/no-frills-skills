@@ -15,10 +15,12 @@ const stop = (message) => { console.error(message); process.exit(1); };
 if (!o.files.length || !o.out) stop("Name at least one log, folder, or repository, and --out events.jsonl. More: REPORT.md");
 const [from, to] = period({ ...o, days: o.days ?? 14 }), SILENT = 15 * MIN, LONGEST = HOUR, salt = randomBytes(16);
 const KINDS = [...[o.kind ?? []].flat().map((k) => [k.slice(0, k.indexOf("=")), new RegExp(k.slice(k.indexOf("=") + 1), "i")]),
-  ["uploads and releases", /\b(deploy|publish|release|upload|rsync|scp|sftp)/i], ["tests and checks", /(?<!la)test|spec\b|jest|mocha|playwright|lint|check|verify|phpstan|mypy|ruff/i],
+  ["uploads and releases", /\b(deploy|publish|release|upload|rsync|scp|sftp)/i], ["browser and end-to-end tests", /playwright|cypress|puppeteer|selenium|webdriver|wdio|\be2e|e2e\b|end-to-end|browsers?[-:. ]?tests?|tests?[-:. ]?browsers?/i],
+  ["other tests", /(?<!la)test|spec\b|jest|mocha/i], ["checks without tests", /lint|check(?!out|-ignore|-ref)|verify|phpstan|mypy|ruff|prettier|clippy/i],
   ["builds and installs", /build|compile|\b(tsc|webpack|vite|make|cmake|gradle|mvn|msbuild|install|ci)\b/i], ["own scripts", /^(node|deno|bun|python\d?|py|ruby|perl|php|bash|sh|pwsh|powershell)\b/i],
   ["version control", /^(git|gh|glab|svn|hg|jj)\b/i],
   ["reading", /^(cat|sed|awk|rg|grep|ls|head|tail|find|wc|pwd|jq|sort|diff|stat|du|tree|type|dir|get-\w+|select-\w+|test-path)\b/i]];
+const OWN = [o.kind ?? []].flat().length; // The first ones come from --kind. They look at the whole command, the words above only at its label.
 const SUB = /^(git|gh|npm|npx|pnpm|yarn|bun|deno|cargo|go|docker|dotnet|make|gradle|mvn|pip|uv|kubectl|terraform|composer|flutter|swift|just)$/i;
 const RUNNER = /^(node|deno|bun|python\d?|py|ruby|perl|php|bash|sh|pwsh|powershell)$/i;
 
@@ -34,9 +36,14 @@ function programs(command) {
     const lead = !begun; begun = true;
     if (!/^[a-z][a-z._-]{0,24}\d{0,2}$/i.test(name)) continue;
     let label = name; const rest = words.slice(w + 1);
-    if (SUB.test(name)) for (const x of rest.slice(0, rest[0] === "run" ? 2 : 1)) if (/^[a-z][a-z:_-]{0,24}$/i.test(x)) label += ` ${x}`;
-    if (RUNNER.test(name)) { const file = basename((rest.find((x) => /\.(m?[jt]s|cjs|py|sh|ps1|rb|php)$/i.test(x)) ?? "").replaceAll("\\", "/")); label += rest.includes("--test") ? " --test" : /^[\w.-]{1,40}$/.test(file) ? ` ${file}` : ""; }
-    const rank = KINDS.findIndex(([, words]) => words.test(label));
+    if (SUB.test(name)) for (const x of rest.slice(0, rest[0] === "run" ? 2 : 1)) if (/^[a-z][a-z:_-]{0,24}(\d{1,2}[a-z:_-]{0,16})?$/i.test(x)) label += ` ${x}`;
+    const module = /^(python\d?|py)$/i.test(name) && rest[rest.indexOf("-m") + 1];
+    if (module && rest.includes("-m") && /^[a-z][a-z._]{0,24}$/i.test(module)) label += ` -m ${module}`;
+    else if (RUNNER.test(name)) { const file = basename((rest.find((x) => /\.(m?[jt]s|cjs|py|sh|ps1|rb|php)$/i.test(x)) ?? "").replaceAll("\\", "/")); label += rest.includes("--test") ? " --test" : /^[\w.-]{1,40}$/.test(file) ? ` ${file}` : ""; }
+    const whole = text.trim(), tests = KINDS.findIndex(([n], i) => i >= OWN && n.startsWith("browser and")); let rank = KINDS.findIndex(([, words], i) => words.test(i < OWN ? whole : label));
+    if (rank >= OWN && /\bplaywright\S* install\b/.test(whole)) rank = KINDS.findIndex(([n], i) => i >= OWN && n.startsWith("builds"));
+    if (rank >= OWN && /\btsc\b.*--noEmit\b/i.test(whole)) rank = tests + 2;
+    if (rank === tests + 1 && KINDS[tests][1].test(whole)) rank = tests; // "npm test -- e2e/cart" and "node --test browser.test.js" name it only after the label.
     if (rank >= 0 || /^(start-)?sleep$/i.test(name) || lead) found.push({ label, rank: rank < 0 ? 99 : rank });
   }
   return found.sort((x, y) => x.rank - y.rank);
@@ -135,7 +142,7 @@ async function readLog(file) {
     for (const c of calls) {
       if (c.follow && p.last) ({ kind: c.kind, what: c.what } = p.last); else if (c.full) p.last = c;
       if (c.kind === "writing files" || c.changes) p.edits++;
-      const state = c.full && /^(tests|builds)/.test(c.kind) ? createHash("sha256").update(salt).update(`${file}|${agent}|${p.edits}|${c.full}`).digest("hex").slice(0, 12) : undefined;
+      const state = c.full && /tests\b|^builds/.test(c.kind) ? createHash("sha256").update(salt).update(`${file}|${agent}|${p.edits}|${c.full}`).digest("hex").slice(0, 12) : undefined;
       const e = { id: c.id, start: t, kind: c.kind, what: c.what, ...(state && { state }) };
       p.calls.set(c.id, e); p.running.add(c.id);
       if (c.given && typeof c.given === "object" && Object.entries(c.given).some(([k, v]) => /background/i.test(k) && v === true) && !/agent/.test(c.kind)) { // A server runs all day and is no work. Reading in the background watches something.
