@@ -1,6 +1,6 @@
 # Common causes
 
-From reviews of many projects with AI agents. Your project can have others. Look for the sign, prove it with times, then take the remedy that fits.
+Most come from reviews of many projects with AI agents. Waiting for a yes, slow remote setup, and unreliable tests come from general practice. Your project can have others. Look for the sign, prove it with times, then take the remedy that fits.
 
 | Sign | Likely cause | What helped |
 | --- | --- | --- |
@@ -10,6 +10,9 @@ From reviews of many projects with AI agents. Your project can have others. Look
 | A small change runs all tests | Nobody can tell what it can break | Choose tests by the changed parts, and name the fault that a long run could find |
 | Finished changes wait for days | They wait for other changes or for a joint release, and each day makes their checks old | One owner from wish to done. Join small changes early, and check the joined state once |
 | One repair, one long remote run, again and again | The riskiest real step came last | Try that step first and alone, in a place where it can do no harm. Collect all failures before the next run |
+| Finished work waits for a yes | The approver hears of it late, gets too much at once, or nobody knows who decides | Smaller pieces, one named person and a stand-in, and the proof beside the request. Propose which yes a check could replace, and let its owner decide |
+| Each remote run spends minutes before the first test | It installs, downloads, and builds everything again, or waits for a free machine | Time the setup apart from the tests. Keep what is the same between runs, and build once for all parts |
+| People run failed tests again until they pass | Tests depend on time, order, the network, or each other | Count which ones fail without a change, and repair the worst first. Set one aside only with an owner and a date, and never one that guards data, money, or access |
 | A run waits for hours, or nobody knows if it still lives | It has too many conditions, or no time limit | Say the expected time at the start, and look at it when that time is over. Save the output before you stop it, and stop it only where that does no harm |
 | A reported fault stays after several repairs | It was never reproduced | Reproduce it first, with data like that of the person who met it. Ask before you use theirs, and only use a copy |
 | Many agents, no decision | They agree with each other, or make variants of an unproven direction | Few agents until one example is accepted. Then many, each with its own part |

@@ -76,7 +76,7 @@ function* parts(x, depth = 0) {
   for (const key of ["message", "payload", "item", "content", "tool_calls", "parts"]) yield* parts(x[key], depth + 1);
 }
 
-const MARK = '{"note":"made by streamline collect"}', seen = new Set(), authors = new Map(), count = { logs: 0, events: 0, copies: 0, open: 0, noTime: 0 };
+const MARK = '{"note":"made by optimize-workflow collect"}', seen = new Set(), authors = new Map(), count = { logs: 0, events: 0, copies: 0, open: 0, noTime: 0 };
 const sources = o.files.flatMap((path) => {
   if (!existsSync(path)) { console.error(`Not found: ${path}`); process.exitCode = 1; return []; }
   if (existsSync(join(path, ".git"))) return [{ path, git: true }];

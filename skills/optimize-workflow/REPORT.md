@@ -30,8 +30,9 @@ One JSON object in each line. Make them from whatever has times: logs, CI, test 
 It reads git history and session logs in JSON Lines. It pairs a call with its result by id, and counts the time between as thinking. Look at a few events before you trust it:
 
 - Other field names: `--time a.b`, `--id a.b`. Own words: `--kind "tests=check-all|verify"`.
-- It guesses kinds from names. Trust the hours more than the split.
+- It guesses kinds from names. Trust the hours more than the split. If "own scripts" is large, group the events by `what`, look at what the longest ones do, and name them with `--kind`.
 - A call over an hour, or 15 silent minutes, counts as waiting with an unknown cause. A command that waited for a permission looks like a long run.
+- Several commands in one call count under one name. Time a step alone before you call it slow.
 - It sees only edits in the same log, so a repeat is a question, not a proof.
 - A log in another form: write the events yourself.
 

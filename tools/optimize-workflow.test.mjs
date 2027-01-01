@@ -1,4 +1,4 @@
-// Checks the two scripts of the skill streamline with invented events: node --test tools/streamline.test.mjs
+// Checks the two scripts of the skill optimize-workflow with invented events: node --test tools/optimize-workflow.test.mjs
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { linkSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
@@ -6,9 +6,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { clean, load, measure, MIN, HOUR, DAY } from "../skills/streamline/report.mjs";
+import { clean, load, measure, MIN, HOUR, DAY } from "../skills/optimize-workflow/report.mjs";
 
-const dir = mkdtempSync(join(tmpdir(), "streamline-")), script = (name) => fileURLToPath(new URL(`../skills/streamline/${name}.mjs`, import.meta.url));
+const dir = mkdtempSync(join(tmpdir(), "optimize-workflow-")), script = (name) => fileURLToPath(new URL(`../skills/optimize-workflow/${name}.mjs`, import.meta.url));
 after(() => rmSync(dir, { recursive: true }));
 const run = (name, ...args) => execFileSync(process.execPath, [script(name), ...args], { encoding: "utf8" });
 const T = new Date(2030, 0, 2, 10).getTime(), iso = (min) => new Date(T + min * MIN).toISOString();

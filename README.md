@@ -7,14 +7,14 @@
 
 **Less to manage, more work done.** No Frills Skills are simple skills that make AI agents easier to work with. Say what you want in your own words, and the skills do the rest in every session.
 
-**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [Streamline](#streamline) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Website](https://shilo.github.io/no-frills-skills/) · [Brand assets](docs/brand.md)
+**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [Optimize Workflow](#optimize-workflow) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Website](https://shilo.github.io/no-frills-skills/) · [Brand assets](docs/brand.md)
 
 ## Skills
 
 | Skill | What you get |
 | --- | --- |
 | [**Crew**](#crew) | Better work: several AI models share the job and check each other |
-| [**Streamline**](#streamline) | Less waiting: finds where the time really goes, and removes the cause |
+| [**Optimize Workflow**](#optimize-workflow) | Less waiting: finds where the time goes, and stops needless tests and reviews |
 | [**SimplySay**](#simplysay) | Shorter answers: plain words, with every fact that you need |
 
 ## Install
@@ -71,15 +71,16 @@ One AI makes mistakes that it does not see itself. With Crew, each step goes to 
 
 [How it works and why](docs/workflow.md)
 
-### Streamline
+### Optimize Workflow
 
-**Use it for** work that takes too long, and to see where the time went.
+**Use it for** work that takes too long, agents that overdo it, and to see where the time went.
 
-AI writes a change in minutes, and then it can wait for hours. Streamline follows a change from your wish to the finished result, removes what costs the most time, and proves that the checks still find mistakes.
+AI writes a change in minutes, and then it can wait for hours. Optimize Workflow finds what costs the most time and removes it. It gives your agents practical rules: test what a change can break, review once, and stop when it is good enough. Data, money, and security keep their full checks.
 
 | You type | What happens |
 | --- | --- |
 | `Our releases take all day.` | The agent finds what the releases wait for, and removes the cause. |
+| `My agents test and review everything again and again.` | Your project gets short rules for how much proof is enough. |
 | `The tests take 40 minutes, and every agent runs them.` | Small changes run only the tests that they need, and agents share finished runs when that is safe. |
 | `Where did the time go this week, in each project?` | You get one page with the hours of each project, what they went into, and the longest runs. |
 

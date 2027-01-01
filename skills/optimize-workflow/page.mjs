@@ -1,5 +1,5 @@
 // Draws the page of report.mjs: one HTML text without any network, for dark and light, phone and desktop.
-export const MARK = '<meta name="generator" content="streamline report">';
+export const MARK = '<meta name="generator" content="optimize-workflow report">';
 const HOUR = 3600e3, DAY = 24 * HOUR, COLORS = 6, ROWS = 10;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const num = (n) => (n >= 100 ? Math.round(n).toLocaleString("en-US") : String(Number(n.toFixed(1))));
