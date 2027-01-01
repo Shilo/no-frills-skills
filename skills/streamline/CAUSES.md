@@ -1,0 +1,20 @@
+# Common causes
+
+From reviews of many projects with AI agents. Your project can have others. Look for the sign, prove it with times, then take the remedy that fits.
+
+| Sign | Likely cause | What helped |
+| --- | --- | --- |
+| Finished, tested work is thrown away or started again | The question that decides everything came last: which device, which house rules, does it feel right | Ask it first. Show the right person one rough, real part, or three different sketches |
+| Everything is green, but the person is unhappy | The checks measured something else than the wish | Write the wish down, and try exactly that by hand early |
+| Reviews go round and round | "Until nothing is found" never ends, and repairs bring new faults | Say what is good enough before the first review. Repair what a user can really meet. Go on while a round finds something serious, and keep every required review |
+| A small change runs all tests | Nobody can tell what it can break | Choose tests by the changed parts, and name the fault that a long run could find |
+| Finished changes wait for days | They wait for other changes or for a joint release, and each day makes their checks old | One owner from wish to done. Join small changes early, and check the joined state once |
+| One repair, one long remote run, again and again | The riskiest real step came last | Try that step first and alone, in a place where it can do no harm. Collect all failures before the next run |
+| A run waits for hours, or nobody knows if it still lives | It has too many conditions, or no time limit | Say the expected time at the start, and look at it when that time is over. Save the output before you stop it, and stop it only where that does no harm |
+| A reported fault stays after several repairs | It was never reproduced | Reproduce it first, with data like that of the person who met it. Ask before you use theirs, and only use a copy |
+| Many agents, no decision | They agree with each other, or make variants of an unproven direction | Few agents until one example is accepted. Then many, each with its own part |
+| The person repeats the same order or question | It is no standing rule, or reports hide the answer | Turn it into a rule or a command. Start reports with: done or not, what is open, what the person must do |
+
+Often suspected, but small in the projects reviewed: writing the code, and the same test run twice on unchanged files. Measure before you build something against them.
+
+Keep what finds faults cheaply: small first versions, one independent look, and a real person with the real thing.
