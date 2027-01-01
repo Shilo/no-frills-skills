@@ -6,7 +6,7 @@ Put what fits into the instructions that every agent of the project reads. Repla
 
 > - **While you work,** run only the check closest to the change. At the end, run once what the change can break.
 > - **Full and end-to-end runs** are for releases, shared parts, and a risk that you can name. Not for each change.
-> - **A new test needs a fault** that no other test would find. Extend the nearest test first, and use the cheapest kind that can show it. A browser only for what a user does there, or what only a browser can show. No tests for code that only moved, or for wording and looks that nobody requires.
+> - **A new test needs a fault** that no other test would find. Extend the nearest test first, and use the cheapest kind that can show it. A browser only for what a user does there, or what only a browser can show. No tests for wording and looks that nobody requires.
 > - **A pass counts** until something changes that it depends on. After a repair, run again only what failed and what the repair touches.
 > - **A failure needs a cause,** not another try. Repeat it once alone if it looks random. After two repairs without success, stop and think again, or ask.
 > - **Review once** if a mistake would hurt. Small, clear changes need none. Repair what a user can really meet, and note the rest in one line.

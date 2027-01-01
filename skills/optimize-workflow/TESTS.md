@@ -4,7 +4,7 @@ Applies to every kind, from unit tests to end-to-end tests in a browser. The goa
 
 ## Find the time
 
-List the time of each test, and the setup apart: install, build, start, sign-in. Most test runners can write their result as JUnit XML. This ranks it, with unit and browser tests apart (Node 20 or newer):
+List the time of each test, and the setup apart: install, build, start, sign-in. Most test runners can write their result as JUnit XML. This ranks it, with unit and browser tests apart (Node 20 or newer, the script lies beside this file):
 
 ```
 node slow-tests.mjs unit=unit.xml browser=e2e.xml [--before browser=old.xml] [--limit browser=20m]
@@ -38,7 +38,7 @@ Never make a run faster by skipping, by looser checks, or by more retries.
 
 ## Keep it fast
 
-Suites grow back after each cleanup, because every change adds tests and nobody removes any. So change the cause too:
+Suites grow back after each cleanup, because every change adds tests and nobody removes any. So if the whole set takes minutes, change the cause too:
 
 - Put the rule for new tests from [PRACTICAL.md](PRACTICAL.md) into the project's instructions.
 - Give agents a command that runs only named tests, and use it while they work. The full run before a release and on the shared branch stays as it is.

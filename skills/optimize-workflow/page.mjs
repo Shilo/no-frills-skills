@@ -1,5 +1,5 @@
 // Draws the page of report.mjs: one HTML text without any network, for dark and light, phone and desktop.
-export const MARK = '<meta name="generator" content="optimize-workflow report">';
+export const HEAD = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="optimize-workflow report">';
 const HOUR = 3600e3, DAY = 24 * HOUR, COLORS = 6, ROWS = 10;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const num = (n) => (n >= 100 ? Math.round(n).toLocaleString("en-US") : String(Number(n.toFixed(1))));
@@ -82,7 +82,7 @@ export function page({ now, before, bad, first, last, project }) {
   out.push(part("What was not measured", "", `<ul>${missing.map((m) => `<li>${m}</li>`).join("")}</ul>`));
 
   const title = `Where the time went${project ? ` in ${esc(project)}` : now.projects.length === 1 && now.projects[0].name !== "not named" ? ` in ${esc(now.projects[0].name)}` : ""}`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">${MARK}<meta name="viewport" content="width=device-width,initial-scale=1">
+  return `${HEAD}<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>${title}</title><style>${STYLE}</style></head>
 <body><main><h1>${title}</h1><p class="note">${at(now.a)} to ${at(now.b)}, time zone ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}</p>
 ${out.join("\n")}</main><div id="tip" role="status" hidden></div><script>${SCRIPT}</script></body></html>`;

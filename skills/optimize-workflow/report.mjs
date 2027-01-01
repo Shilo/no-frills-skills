@@ -6,13 +6,13 @@ import { createInterface } from "node:readline";
 import { homedir } from "node:os";
 import { basename, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { MARK, page } from "./page.mjs";
+import { HEAD, page } from "./page.mjs";
 
 export const MIN = 60e3, HOUR = 3600e3, DAY = 24 * HOUR;
 
 // The name of a folder without the way to it. A home folder has the name of a person, so it is only "home".
 export function folder(path) {
-  const parts = String(path ?? "").replaceAll("\\", "/").split("/").filter(Boolean), name = parts.at(-1) ?? "";
+  const parts = String(path ?? "").replace(/^(\w+:\/\/[^?#]*)[?#].*$/s, "$1").replaceAll("\\", "/").split("/").filter(Boolean), name = parts.at(-1) ?? "";
   return /^(users|home)$/i.test(parts.at(-2) ?? "") || /^(~|root)$/.test(name) || name === basename(homedir()) ? "home" : name;
 }
 
@@ -36,7 +36,7 @@ export function outputFlag(out, inputs, mark) {
   if (inputs.some((file) => existsSync(file) && id(file) === id(out))) throw new Error(`${out} is an input. Nothing was written. Choose another --out`);
   const start = Buffer.alloc(400);
   if (statSync(out).isFile()) { const fd = openSync(out, "r"); try { readSync(fd, start, 0, 400, 0); } finally { closeSync(fd); } }
-  if (!start.toString().includes(mark)) throw new Error(`${out} exists and was not made by this script. Nothing was written. Choose another --out`);
+  if (!start.toString().startsWith(mark)) throw new Error(`${out} exists and was not made by this script. Nothing was written. Choose another --out`);
   return "w";
 }
 
@@ -60,19 +60,26 @@ export function options(args, known) {
   return found;
 }
 
+// So many days earlier on the calendar, because a day can have 23 or 25 hours.
+export function back(t, ms) {
+  const n = Math.round(ms / DAY), d = new Date(t);
+  return n && Math.abs(ms - n * DAY) <= HOUR ? d.setDate(d.getDate() - n) : t - ms;
+}
+
 export function period({ days = 7, from, to }, now = Date.now()) {
   let b = to ? time(to) : now;
   if (to?.length === 10) { const d = new Date(b); b = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(); }
-  const a = from ? time(from) : b - Number(days) * DAY;
+  const a = from ? time(from) : back(b, Number(days) * DAY);
   if (!(a < b)) throw new Error("The period is empty or not a date. Use --days 7, or --from and --to with dates such as 2030-01-31");
   return [a, b];
 }
 
 export async function load(files, project) {
-  const events = [], bad = { lines: 0, backwards: 0, open: 0 };
+  const events = [], bad = { lines: 0, backwards: 0, open: 0 }; let collected = 0;
   for (const file of files) for await (const line of createInterface({ input: createReadStream(file), crlfDelay: Infinity })) {
     if (!line.trim()) continue;
     let e; try { e = JSON.parse(line); } catch { bad.lines++; continue; }
+    if (/^made by .* collect$/.test(e?.note) && ++collected > 1) throw new Error("Two files of the collector both begin with agent 1, so their people would be mixed up. Give the collector all logs in one call.");
     if (e?.note) { bad.open += Number(e.open) || 0; continue; } // From the collector.
     const start = time(e?.start), end = e?.end == null ? start : time(e.end);
     if (Number.isNaN(start) || Number.isNaN(end)) { bad.lines++; continue; }
@@ -100,7 +107,7 @@ export const length = (spans) => spans.reduce((sum, [a, b]) => sum + b - a, 0);
 export function once(events) {
   const people = new Map(), out = [];
   for (const e of events) if (e.end > e.start) add(people, e.raw?.who ?? e.who, e);
-  const before = (x, y) => x.wait - y.wait || y.start - x.start || x.end - y.end;
+  const before = (x, y) => x.wait - y.wait || (y.began ?? y.start) - (x.began ?? x.start) || x.end - y.end;
   for (const list of people.values()) {
     list.sort((x, y) => x.start - y.start);
     const edges = [...new Set(list.flatMap((e) => [e.start, e.end]))].sort((x, y) => x - y);
@@ -125,7 +132,7 @@ const group = (list, key, value) => {
 
 export function measure(all, a, b) {
   const events = all.filter((e) => (e.end > e.start ? e.end > a && e.start < b : e.start >= a && e.start < b));
-  const cut = events.map((e) => ({ ...e, start: Math.max(a, e.start), end: Math.min(b, e.end) }));
+  const cut = events.map((e) => ({ ...e, began: e.start, start: Math.max(a, e.start), end: Math.min(b, e.end) }));
   const pieces = once(cut), work = pieces.filter((p) => !p.e.wait), rest = pieces.filter((p) => p.e.wait);
   const ms = (p) => p.end - p.start, busy = union(work.map((p) => [p.start, p.end]));
   const days = [];
@@ -164,9 +171,9 @@ export function measure(all, a, b) {
 async function main() {
   const o = options(process.argv.slice(2), ["days", "from", "to", "project", "out"]);
   if (!o.files.length) throw new Error("Name at least one event file. How to make one: REPORT.md");
-  const out = resolve(o.out ?? "report.html"), flag = outputFlag(out, o.files, MARK);
+  const out = resolve(o.out ?? "report.html"), flag = outputFlag(out, o.files, HEAD);
   const [a, b] = period(o), { events, bad } = await load(o.files, o.project);
-  const now = measure(events, a, b), before = measure(events, a - (b - a), a);
+  const now = measure(events, a, b), before = measure(events, back(a, b - a), a);
   if (!now.events) throw new Error(`No event in this period${o.project ? ` for the project ${o.project}` : ""}. Nothing was written.`);
   const first = events.reduce((m, e) => Math.min(m, e.start), Infinity), last = events.reduce((m, e) => Math.max(m, e.end), -Infinity);
   writeFileSync(out, page({ now, before: before.events ? before : null, bad, first, last, project: o.project }), { flag });

@@ -13,13 +13,13 @@ const plain = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoi
 
 // Every test of one file, and where it stands: its file, its class, or its innermost suite. Node.js calls every class "test".
 export function tests(xml) {
-  const found = [], suites = [], text = xml.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g, "");
-  for (const [, close, tag, rest, empty] of text.matchAll(/<(\/?)(testsuite|testcase|skipped|failure|error)\b((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/g)) {
+  const found = [], suites = [], bare = xml.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g, "");
+  for (const [, close, tag, rest, empty] of bare.matchAll(/<(\/?)(testsuite|testcase|skipped|failure|error)\b((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/g)) {
     const attr = Object.fromEntries([...rest.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(([, k, a, b]) => [k, plain(a ?? b)]));
     if (tag === "testsuite") { if (close) suites.pop(); else if (!empty) suites.push(attr.file ?? attr.name ?? ""); continue; }
     if (close) continue;
     if (tag !== "testcase") { if (found.length) found.at(-1)[tag === "skipped" ? "skipped" : "failed"] = true; continue; }
-    const seconds = Number((attr.time ?? "").replaceAll(",", "") || NaN);
+    const text = attr.time ?? "", seconds = Number((text.includes(".") ? text.replaceAll(",", "") : text.replace(",", ".")) || NaN); // "1,234.5" and "0,125"
     found.push({ name: attr.name ?? "", place: attr.file ?? (attr.classname === "test" ? undefined : attr.classname) ?? suites.at(-1) ?? "", seconds, timed: Number.isFinite(seconds) });
   }
   return found;
@@ -31,7 +31,7 @@ function read(list) {
   for (const [kind, file] of list) {
     const all = tests(readFileSync(file, "utf8")), run = all.filter((t) => !t.skipped && t.timed);
     if (!all.length) throw new Error(`${file} has no tests. Is it JUnit XML?`);
-    const k = kinds.get(kind) ?? { run: [], left: 0 }; k.run.push(...run); k.left += all.length - run.length; kinds.set(kind, k);
+    const k = kinds.get(kind) ?? { run: [], left: 0 }; for (const t of run) k.run.push(t); k.left += all.length - run.length; kinds.set(kind, k);
   }
   for (const [kind, { run }] of kinds) if (!run.length) throw new Error(`No test of the kind ${kind} ran and has a time.`);
   return kinds;

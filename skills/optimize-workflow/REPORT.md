@@ -1,10 +1,10 @@
 # Report: where the time went
 
-Gives a person one page that shows it at a glance. Needs Node 20 or newer, nothing leaves the computer.
+Gives a person one page that shows it at a glance. Needs Node 20 or newer, nothing leaves the computer. The scripts lie beside this file, so put its folder before their names. Give the collector all logs in one call.
 
 ```
 node collect.mjs <logs, folders, or git repositories>... --out events.jsonl --days 14
-node report.mjs events.jsonl [more.jsonl] --days 7 --out report.html
+node report.mjs events.jsonl [own-events.jsonl] --days 7 --out report.html
 ```
 
 Two periods of data give a comparison with the period before. `--from` and `--to` narrow both. `--project` gives all events that name in the collector, and filters by it in the report.

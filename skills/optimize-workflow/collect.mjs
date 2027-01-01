@@ -112,18 +112,21 @@ function put({ id, ...e }) {
 }
 
 async function readLog(file) {
-  const people = new Map(); let project = o.project && projectName(o.project), session, timed = false;
+  const people = new Map(), projects = new Map(); let session, timed = false;
   for await (const line of createInterface({ input: createReadStream(file, { highWaterMark: 1 << 20 }), crlfDelay: Infinity })) {
     let d; try { d = JSON.parse(line); } catch { continue; }
     if (!d || typeof d !== "object") continue;
-    project ??= (() => { const x = first(d, ["project", "cwd", "workdir", "repo"]); return x && projectName(x); })();
-    session ??= first(d, ["session_id", "sessionId", "thread_id", "conversation_id"]);
+    const ids = ["session_id", "sessionId", "thread_id", "conversation_id"];
+    session = ids.map((n) => d[n]).find(isId) ?? session ?? first(d, ids); // A line that names its own session belongs there. Deeper ids can mean another one.
+    const key = String(session ?? resolve(file)), folder = first(d, ["project", "cwd", "workdir", "repo"]);
+    if (!projects.has(key) && (o.project || folder)) projects.set(key, projectName(o.project ?? folder));
+    const project = projects.get(key);
     const t = time(o.time ? pick(d, o.time) : first(d, ["timestamp", "time", "ts", "created_at", "createdAt", "date"]));
     if (Number.isNaN(t)) continue;
     timed = true;
-    const agent = String(first(d, ["agentId", "agent_id"]) ?? ""), key = String(session ?? resolve(file)), task = numbered("session", key), who = numbered("agent", `${key}|${agent}`);
-    if (!people.has(agent)) people.set(agent, { calls: new Map(), running: new Set(), background: new Map(), edits: 0, at: t, spoke: true });
-    const p = people.get(agent), emit = (start, end, e) => end > start && put({ id: `${who}|${e.kind}|${e.what}`, project: project ?? "not named", who, task, ...e, start, end });
+    const agent = String(first(d, ["agentId", "agent_id"]) ?? ""), task = numbered("session", key), who = numbered("agent", `${key}|${agent}`);
+    if (!people.has(who)) people.set(who, { calls: new Map(), running: new Set(), background: new Map(), edits: 0, at: t, spoke: true });
+    const p = people.get(who), emit = (start, end, e) => end > start && put({ id: `${who}|${e.kind}|${e.what}`, project: project ?? "not named", who, task, ...e, start, end });
     const finish = (e, end, failed) => emit(e.start, end, { ...e, ...(end - e.start > LONGEST && !/^wait/.test(e.kind) && { kind: "waiting, cause not known", what: `${e.what}, open for over an hour` }), ...(failed && { result: "failed" }) });
     for (const [id, e] of p.background) { // A later text that names the id, not as a value of its own, tells that the background run ended. A bare number could be anything.
       const i = /\D/.test(id) ? line.indexOf(id) : -1; if (i < 0 || /\w/.test(line[i + id.length] ?? "") || (line[i - 1] === '"' && line[i + id.length] === '"')) continue;
@@ -142,7 +145,7 @@ async function readLog(file) {
     for (const c of calls) {
       if (c.follow && p.last) ({ kind: c.kind, what: c.what } = p.last); else if (c.full) p.last = c;
       if (c.kind === "writing files" || c.changes) p.edits++;
-      const state = c.full && /tests\b|^builds/.test(c.kind) ? createHash("sha256").update(salt).update(`${file}|${agent}|${p.edits}|${c.full}`).digest("hex").slice(0, 12) : undefined;
+      const state = c.full && /tests\b|^builds/.test(c.kind) ? createHash("sha256").update(salt).update(`${file}|${who}|${p.edits}|${c.full}`).digest("hex").slice(0, 12) : undefined;
       const e = { id: c.id, start: t, kind: c.kind, what: c.what, ...(state && { state }) };
       p.calls.set(c.id, e); p.running.add(c.id);
       if (c.given && typeof c.given === "object" && Object.entries(c.given).some(([k, v]) => /background/i.test(k) && v === true) && !/agent/.test(c.kind)) { // A server runs all day and is no work. Reading in the background watches something.

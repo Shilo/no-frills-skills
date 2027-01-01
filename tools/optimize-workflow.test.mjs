@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { clean, load, measure, MIN, HOUR, DAY } from "../skills/optimize-workflow/report.mjs";
+import { back, clean, folder, load, measure, MIN, HOUR, DAY } from "../skills/optimize-workflow/report.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "optimize-workflow-")), script = (name) => fileURLToPath(new URL(`../skills/optimize-workflow/${name}.mjs`, import.meta.url));
 after(() => rmSync(dir, { recursive: true }));
@@ -86,6 +86,7 @@ test("no output replaces an input, a link to it, or a file that is not ours", ()
   refused("collect", dir, log);
   const events = join(dir, "own.jsonl"), page = join(dir, "own.html");
   for (let i = 0; i < 2; i++) { run("collect", log, "--out", events, "--to", "2030-01-03"); run("report", events, "--out", page, "--to", "2030-01-03"); }
+  writeFileSync(other, `const HEAD = ${readFileSync(page, "utf8").slice(0, 200)}`);
   for (const out of [events, other]) refused("report", events, out);
   refused("collect", events, events);
 });
@@ -169,6 +170,8 @@ test("slow tests: kinds stay apart, skipped ones do not count, and a limit only 
   writeFileSync(unit, `<testsuites><testsuite name="sums" time="99"><testcase name="a &lt; b > c" time="0.5"/><testcase name="off" time="0"><skipped/></testcase></testsuite></testsuites>`);
   writeFileSync(browser, `<testsuites><testsuite name="cart.spec"><testcase name="buys" time="1,200.5"><failure message="<testcase time='5'>"><![CDATA[<testcase name="no" time="7"/>]]></failure></testcase><testsuite name="inner"><testcase name='pays' time='90'/></testsuite><testcase name="leaves" time="3"/></testsuite></testsuites>`);
   const text = run("slow-tests", `unit=${unit}`, `browser=${browser}`, "--limit", "browser=20m", "--limit", "unit=1s", "--before", `browser=${unit}`);
+  const big = join(dir, "big.xml"); writeFileSync(big, `<testsuite name="s">${'<testcase name="x" time="0,125"/>'.repeat(150_000)}</testsuite>`);
+  assert.match(run("slow-tests", `big=${big}`), /150000 tests, 5\.2 h/);
   assert.match(text, /unit: 1 tests, 0\.5 s added up.*Not counted: 1/);
   assert.match(text, /browser: 3 tests, 21\.6 min[\s\S]*Before: 1 tests, 0\.5 s[\s\S]*Failed: 1 tests, 20\.0 min[\s\S]*20\.0 min {2}cart\.spec: buys\n +1\.5 min {2}inner: pays\n +3\.0 s {2}cart\.spec: leaves/);
   assert.ok(text.includes("sums: a < b > c") && /WARNING: browser/.test(text) && !/WARNING: unit/.test(text));
@@ -177,4 +180,31 @@ test("slow tests: kinds stay apart, skipped ones do not count, and a limit only 
   writeFileSync(py, `<testsuite name="pytest"><testcase classname="tests.cart" name="a" time="2"/><testcase classname="tests.pay" name="b" time="1"/></testsuite>`);
   assert.match(run("slow-tests", `py=${py}`, `py=${skipped}`), /py: 2 tests[\s\S]*2\.0 s {2}tests\.cart: a/);
   for (const bad of [["unit"], [`unit=${skipped}`], [`unit=${join(dir, "events.jsonl")}`], [`unit=${unit}`, "--limit", "unit=5"]]) assert.equal(spawnSync(process.execPath, [script("slow-tests"), ...bad]).status, 1);
+});
+
+test("what began before the period keeps its order", () => {
+  const m = measure([event(-60, 30, "A", "first"), event(-30, 20, "A", "second")], T, T + HOUR);
+  assert.deepEqual(m.kinds.map((k) => [k.name, k.ms / MIN]), [["second", 20], ["first", 10]]);
+});
+
+test("days go back on the calendar, also when one has 23 or 25 hours", () => {
+  const code = `import { back, DAY } from ${JSON.stringify(new URL("../skills/optimize-workflow/report.mjs", import.meta.url).href)}; for (const d of [[2026, 2, 9], [2026, 10, 2], [2026, 5, 2]]) { const x = new Date(back(new Date(...d).getTime(), DAY)); console.log(x.getDate(), x.getHours()); }`;
+  assert.equal(execFileSync(process.execPath, ["--input-type=module", "-e", code], { encoding: "utf8", env: { ...process.env, TZ: "America/Los_Angeles" } }).trim().replace(/\s+/g, " "), "8 0 1 0 1 0");
+  assert.equal(back(T, DAY / 2), T - DAY / 2);
+});
+
+test("sessions in one file stay apart, two collections are refused, and an address shows no query", () => {
+  const rows = ["one-session", "two-session"].flatMap((session_id, i) => [{ time: T / 1000 + i * 60, session_id, cwd: `/w/${i ? "blog" : "shop"}`, call_id: 1, name: "shell", arguments: { cmd: "npm test" } }, { time: T / 1000 + 600 + i * 60, session_id, call_id: 1, type: "result" }]);
+  const log = save("two-sessions.jsonl", [rows[0], rows[2], rows[1], rows[3]]), found = collected(log);
+  assert.deepEqual(found.map((e) => [e.project, (Date.parse(e.end) - Date.parse(e.start)) / MIN]), [["shop", 10], ["blog", 10]]);
+  assert.notEqual(found[0].who, found[1].who);
+  const [a, b] = ["ca.jsonl", "cb.jsonl"].map((name) => { const out = join(dir, name); run("collect", log, "--out", out, "--to", "2030-01-03"); return out; });
+  assert.equal(spawnSync(process.execPath, [script("report"), a, b, "--to", "2030-01-03", "--out", join(dir, "two.html")]).status, 1);
+  assert.equal(folder("https://git.example.com/team/shop?code=Private"), "shop");
+});
+
+test("a call counts as work up to one hour, and then as waiting", () => {
+  const log = save("hour.jsonl", [60, 61].flatMap((minutes, i) => [{ time: T / 1000 + i * 7200, call_id: `call-hour${i}`, name: "shell", arguments: { cmd: "npm test" } }, { time: T / 1000 + i * 7200 + minutes * 60, call_id: `call-hour${i}`, type: "result" }]));
+  const out = join(dir, "hour-e.jsonl"); run("collect", log, "--out", out, "--to", "2030-01-03");
+  assert.deepEqual(read(out).filter((e) => e.what.startsWith("npm test")).map((e) => e.kind), ["other tests", "waiting, cause not known"]);
 });
