@@ -1,6 +1,6 @@
 # Common causes
 
-Most come from reviews of many projects with AI agents. Waiting for a yes, slow remote setup, and unreliable tests come from general practice. Your project can have others. Look for the sign, prove it with times, then take the remedy that fits.
+Most come from reviews of many projects with AI agents. Waiting for a yes, slow remote setup, and some advice about unreliable tests come from general practice. Your project can have others. Look for the sign, prove it with times, then take the remedy that fits.
 
 | Sign | Likely cause | What helped |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Most come from reviews of many projects with AI agents. Waiting for a yes, slow 
 | Each remote run spends minutes before the first test | It installs, downloads, and builds everything again, or waits for a free machine | Time the setup apart from the tests. Keep what is the same between runs, and build once for all parts |
 | People run failed tests again until they pass | Tests depend on time, order, the network, or each other | Count which ones fail without a change, and repair the worst first. Set one aside only with an owner and a date, and never one that guards data, money, or access |
 | A run waits for hours, or nobody knows if it still lives | It has too many conditions, or no time limit | Say the expected time at the start, and look at it when that time is over. Save the output before you stop it, and stop it only where that does no harm |
+| Agents sleep and look again, or a command hangs without a word | They guess how long a run takes, or the command waits for an input that nobody gives | Let the end of the run wake the agent, or wait for its result itself. Start commands without an open input, and with a time limit |
 | A reported fault stays after several repairs | It was never reproduced | Reproduce it first, with data like that of the person who met it. Ask before you use theirs, and only use a copy |
 | Many agents, no decision | They agree with each other, or make variants of an unproven direction | Few agents until one example is accepted. Then many, each with its own part |
 | The person repeats the same order or question | It is no standing rule, or reports hide the answer | Turn it into a rule or a command. Start reports with: done or not, what is open, what the person must do |

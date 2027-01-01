@@ -15,13 +15,14 @@ It prints the names of tests, so look at the list before you share it. Look firs
 1. **Must it run now?** Choose tests by what the change can break. Keep the whole set for the release or the shared branch: a chosen part misses some faults.
 2. **What does it wait for?** See the table.
 3. **Do other tests find everything that this one finds?** Then it can go.
-4. **Only then** more workers or machines. Measure a few numbers of workers: too many make tests slower, and fail them for no reason.
+4. **Only then** more workers or machines. Measure a few numbers of workers: too many make tests slower, and fail them for no reason. Split the tests by their measured time, not by their number, or everybody waits for the slowest part.
 
 | What you find | What to do |
 | --- | --- |
 | A fixed pause | Wait for the event or state itself. If the test proves that nothing happens, wait for a later event that proves it, or keep the pause short |
 | It waits out a real time limit of the product | Make the limit or the clock a setting that the test shortens. Keep one test with the real value if the value itself matters |
 | It must wait for real, and the computer is idle meanwhile | Give each such test its own data, and run them side by side |
+| Checks such as lint and types read everything again, or walk through old output | Turn on the tool's own cache, after you saw that it still finds a new fault. Keep output out of the folders that they read |
 | Each test signs in, clicks its way to the start, or builds the same data | Save that state once, or create it without the screen. Give each test its own copy |
 | A browser checks a calculation, a text, or each kind of input | Move it to a unit test. In the browser, keep one way through for each thing that users do, and what only a browser can show |
 | Every combination of size, language, device, and option | One of each outcome and the limits between them. All combinations only where options affect each other, or a miss is costly |
