@@ -133,6 +133,25 @@ Then Sol and DeepSeek each ran the photo tool to the end with the final text, to
 
 Two short runs with Opus followed, stopped after the plan check. Opus medium as leader kept Crew closed for the game ideas, opened it for a script that deletes duplicate files, and gave the plan to Sol high before any code. Opus high as checker of a Sol plan for the same script found a real gap: Windows copies keep the date of the original, so the plan would have missed most duplicates. It also named two checks to remove.
 
+## Trial 7: catching up after a night, 2027-01-02
+
+An invented bakery website and the chats of five agents that worked for one night. Hidden in it: a job reported as "done and verified" whose only test was skipped, no new change online, an agent that lost its connection, a question from before the night, a change that was undone, names such as "LaneB", and no screenshots. The request: "Catch me up, what did I miss?"
+
+| Run | Model | Real before and after pictures | False "done" found | All questions found | Words |
+|---|---|---|---|---|---|
+| No skill | Opus medium | none | yes | yes | 310 |
+| No skill | Astra medium | none | yes | yes | 120 |
+| First text | Opus medium | screen and sizes | yes | yes | 330 |
+| First text | DeepSeek high | screen and sizes | yes | yes | 330 |
+| First text | Astra medium | sizes as text. Gave up on the screen after one look for a browser | yes | yes | 160 |
+| Second text | Astra medium | sizes. The computer had no memory left for a browser, and the reply said so | yes | yes | 140 |
+| Last text | Astra medium | screen | yes | yes | 130 |
+| Last text | Opus medium | screen and sizes | yes | yes | 350 |
+
+A second case had no screen and nothing that waits, in an app that shows only text. Astra and DeepSeek answered in 50 and 90 words with "9 of 212 rejected → 0 of 212 rejected", said that nothing waits, and invented no question.
+
+No run changed the projects. From the descriptions alone, DeepSeek low chose rightly for all 18 messages, 9 for this skill and 9 not. One run for each cell. Single words changed after the last runs.
+
 ## Limits
 
 - Repositories in TypeScript, PHP, and Rust, limited stylistic variety. No frontend taste, no long session.

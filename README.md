@@ -7,13 +7,14 @@
 
 **Less to manage, more work done.** No Frills Skills are simple skills that make AI agents easier to work with. Say what you want in your own words, and the skills do the rest in every session.
 
-**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [Optimize Workflow](#optimize-workflow) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Website](https://shilo.github.io/no-frills-skills/) · [Brand assets](docs/brand.md)
+**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [Catch Up](#catch-up) · [Optimize Workflow](#optimize-workflow) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Website](https://shilo.github.io/no-frills-skills/) · [Brand assets](docs/brand.md)
 
 ## Skills
 
 | Skill | What you get |
 | --- | --- |
 | [**Crew**](#crew) | Better work: several AI models share the job and check each other |
+| [**Catch Up**](#catch-up) | Up to date fast: before and after pictures of what your agents changed, and what needs you |
 | [**Optimize Workflow**](#optimize-workflow) | Less waiting: finds where the time goes, and stops needless tests and reviews |
 | [**SimplySay**](#simplysay) | Shorter answers: plain words, with every fact that you need |
 
@@ -70,6 +71,19 @@ One AI makes mistakes that it does not see itself. With Crew, each step goes to 
 - In Codex, type `$` in place of `/`.
 
 [How it works and why](docs/workflow.md)
+
+### Catch Up
+
+**Use it for** coming back to agents that worked without you, after an hour or a night.
+
+You get one short reply. Pictures show the old and the new version side by side, and one line says what it means for you. Then you see what is still open, and the questions that only you can answer, each with a suggestion. It checks what is really there, because agents sometimes say "done" too early. It only looks and changes nothing in your work.
+
+| You type | What happens |
+| --- | --- |
+| `Catch me up.` | You see what changed, what is still open, and what needs you. |
+| `1 yes, 2 no` | You answer the numbered questions in one line. |
+| `Show me before and after.` | You get only the pictures. |
+| `Who is waiting on whom?` | You see who works, who waits, and who stopped without telling you. |
 
 ### Optimize Workflow
 

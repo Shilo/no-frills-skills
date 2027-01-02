@@ -2,6 +2,17 @@
 
 Newest first. Each with its reason and what would change it.
 
+## 2027-01-02
+
+- **A new skill, `catch-up`.** One owner of many parallel agents wrote about 30 times in 12 days some form of "what is done, what is next, who waits for whom, what do you need from me". After good text answers, the next wish was often "show me screenshots". Without the skill, Opus and Astra wrote correct texts in our trial and not one picture ([trial 7](research/trials.md)). So the skill spends its words on pictures and on the order, not on how to find facts.
+- **It is called `catch-up`,** because people say "catch me up". `recap` and `status` are commands of Claude Code and Codex. Astra and Sol preferred `briefing`, because other collections also have a `catch-up`, and the one of `t3dotgg/tstack` may close pull requests. But both start at the same sentence, whatever their folders are called, and our setup warns about a folder with the same name and leaves it alone. Change it if people report that the wrong one starts.
+- **It only looks.** Asking what happened is no permission to merge, close, or start something.
+- **What waits comes first as one sentence, and the numbered questions come last.** Astra wanted all questions first. But a question is easier after its picture, and the end of a chat is where the person types. The owner already answered lists with "1 yes, 2 no".
+- **The agent takes missing pictures itself.** The closest skill, `ketchup` of pstack, uses only pictures that exist. In our trial none existed, and the picture from the old commit was the best part of the answer. It also showed a fault that no text mentioned: the new page was cut off on a phone. With the first text, Astra gave up after one look for a browser, so the file now names the option of Chrome, Edge, and Firefox.
+- **"Live, ready, not working, or not checked" for each change.** The owner had to ask whether listed fixes were ideas, built, or online. In a study of 435 agent reports, 37% had a false claim (preprint, arXiv 2611.25760).
+- **Challenge by Sol high:** 7 of 8 findings taken: sample data and nothing live for old versions, the time since the last catch-up, undone work that reached somebody, groups for many changes, "not checked" and risks, no extra page for terminals, fewer promises in the README. Not taken: the name, and hiding private details in pictures that exist, because the person sees their own data.
+- **Not tested:** a night with very many changes, a real project, games and phone apps, work that is not software, and systems other than Windows.
+
 ## 2027-01-01
 
 - **`TESTS.md`, a part of its own for slow tests.** Before, the skill said when to run tests, but not how to make them faster or keep them few. One real project had cleaned up its tests several times: 561 browser tests after the largest cleanup, 606 a week later. In it, removing tests saved little (12 tests: 2% of the time), and running only the affected ones saved most. In another, 12% of the tests took two thirds of the time, because they wait for real time limits. So the file asks first if a test must run now, then what it waits for, and only then what can go, and it ends with what stops the growth. A chosen sample there missed 4 of 19 real failures, so the whole set stays before a release.
