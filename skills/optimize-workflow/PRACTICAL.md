@@ -2,7 +2,7 @@
 
 Agents tend to run everything, review until nobody finds anything, and guard against what never happens. It feels safe, costs hours, and hides the few checks that matter.
 
-Put what fits into the instructions that every agent of the project reads. Replace rules that say the opposite, such as "three reviews for every change" or "test until green three times". Keep approvals of people, and use the real commands of the project.
+Put what fits into the instructions that every agent of the project reads. Replace rules that say the opposite, such as "three reviews for every change" or "test until green three times". Keep approvals of people, and use the real commands of the project. Keep the file short: history and measurements belong elsewhere.
 
 > - **While you work,** run only the check closest to the change. At the end, run once what the change can break.
 > - **Full and end-to-end runs** are for releases, shared parts, and a risk that you can name. Not for each change.

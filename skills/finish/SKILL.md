@@ -1,20 +1,18 @@
 ---
 name: finish
-description: Commit this session's work, merge it or open a pull request, and clean up. Only when the user calls this skill by name.
+description: Commit, merge or open a pull request, and clean up. Only when the user calls this skill by name.
 disable-model-invocation: true
 ---
 
-# Finish
+Bring this session's work to where the project wants it and leave the user nothing to chase. Repair conflicts and failed checks yourself. Do it alone: no new features, and no other skills, agents, or reviews unless the project requires them.
 
-Bring this session's work to where the project wants it and leave the user nothing to chase. Repair conflicts and failed checks yourself. Add no features or reviews.
-
-1. **Choose merge or pull request.** The project's rules and branch protection come first. Never skip a review or approval that they require: this command is not one. Then the first that fits:
+1. **Choose merge or pull request.** The project's rules and branch protection come first. Never skip a required review or approval: this command is not one. Then the first that fits:
    - What the user said, such as `merge`, `pr`, or `push`.
    - Others work in the repository, or own it: pull request.
    - The user's work usually goes straight into the target branch: merge.
    - Unclear: pull request. Without a host for one, keep the branch and ask.
 
-2. **Commit** only this session's changes. Add the newest target branch and run the project's checks on the result.
+2. **Commit** only this session's changes. Add the newest target branch and run the project's checks.
 
 3. **Land** exactly what you checked, never others' unfinished commits unasked. If the target moved, repeat step 2.
    - Merge: push, deploy, or release only if the user or the rules say so.
