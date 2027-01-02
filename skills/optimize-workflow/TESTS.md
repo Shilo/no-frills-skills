@@ -4,7 +4,7 @@ Applies to every kind, from unit tests to end-to-end tests in a browser. The goa
 
 ## Find the time
 
-List the time of each test, and the setup apart: install, build, start, sign-in. Most test runners can write their result as JUnit XML. This ranks it, with unit and browser tests apart (Node 20 or newer, the script lies beside this file):
+List the time of every test file first, because the slowest one is often not the one that people name. Then list each test in the slow ones, and the setup apart: install, build, start, sign-in. Most test runners can write their result as JUnit XML. This ranks it, with unit and browser tests apart (Node 20 or newer, the script lies beside this file):
 
 ```
 node slow-tests.mjs unit=unit.xml browser=e2e.xml [--before browser=old.xml] [--limit browser=20m]
@@ -21,7 +21,7 @@ It prints the names of tests, so look at the list before you share it. Look firs
 | --- | --- |
 | A fixed pause | Wait for the event or state itself. If the test proves that nothing happens, wait for a later event that proves it, or keep the pause short |
 | It waits out a real time limit of the product | Make the limit or the clock a setting that the test shortens. Keep one test with the real value if the value itself matters |
-| It must wait for real, and the computer is idle meanwhile | Give each such test its own data, and run them side by side |
+| It must wait for real, and the computer is idle meanwhile | Give each such test its own data, and run them side by side. Look for shared state in the tools that they call, too. Check the times afterwards: some test runners run tests inside another test one by one unless told otherwise |
 | Checks such as lint and types read everything again, or walk through old output | Turn on the tool's own cache, after you saw that it still finds a new fault. Keep output out of the folders that they read |
 | Each test signs in, clicks its way to the start, or builds the same data | Save that state once, or create it without the screen. Give each test its own copy |
 | A browser checks a calculation, a text, or each kind of input | Move it to a unit test. In the browser, keep one way through for each thing that users do, and what only a browser can show |
@@ -29,6 +29,7 @@ It prints the names of tests, so look at the list before you share it. Look firs
 | An error message or warning that nobody checks, such as from a fake answer that the real service never sends | Repair it first. It can hold back the next step for seconds, and hide a real fault |
 | Large data, screenshots, or whole files compared piece by piece | The smallest data that shows the fault, one comparison for all, pictures only for a failure |
 | Tests break when a text or the inside of the code changes, and nothing was wrong | Check what the user or caller gets. Delete tests that only repeat the code. Keep those for required texts, looks, and accessibility |
+| A test fails only sometimes | Repeat this test alone 10 to 20 times, on the old version too, and record what the product did. Repair the cause, often a pause that is shorter than a limit of the product. Then repeat it as often |
 | Failing tests wait much longer than passing ones | A shorter limit for each step, and repair or remove tests of things that no longer exist |
 
 ## Remove safely
