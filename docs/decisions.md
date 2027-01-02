@@ -2,6 +2,16 @@
 
 Newest first. Each with its reason and what would change it.
 
+## 2027-01-02
+
+- **A third skill of our own, `finish`.** In about 480 finishing requests of one person in three projects, most said the same: commit, merge, delete the branch and the worktree. About 30% also asked if anything is left, and 115 of them were followed by another request to finish or check. Other people can have other habits.
+- **The project chooses between merge and pull request, not the skill.** The same person had a project where each push of main deploys, one that demands a review by somebody else, and others that forbid a push without being asked. So written rules and branch protection come first, then the words of the user, then who works there and how work usually arrives. Unclear means a pull request, because it is easier to take back than a merge. Sol high found that the first draft let `/finish merge` beat a rule for pull requests.
+- **It starts only when it is called.** This is an exception to our rule that skills start by themselves, because it merges and deletes. `disable-model-invocation` hides it in Claude Code, and `agents/openai.yaml` in Codex. Both said in a trial that they do not have it in their list. An agent that knows neither, such as Gemini CLI, has only the description and could start it.
+- **It closes no session by itself.** Not every app can, and not everybody wants it. Who wants it writes one line into their own global instructions, such as "After finish, settle the thread if nothing is left for me".
+- **It is not called `ship`,** because Claude Code has its own `/ship`.
+- **Tried:** small invented projects, finished by Opus medium and Sol medium in three rounds of ten runs. They had a conflict, an unpublished commit and a draft of another session, a private note that Git ignores, a rule for pull requests against `/finish merge`, and a rule against pushing. Nothing was lost, pushed, or merged against a rule. In the first round almost nobody cleaned up, because the app and not the session had made the worktree, so step 4 now says that this counts too. After that each merged project was clean, except that Sol twice kept the worktree and asked where to save the note. The last round, on the final text, added `/finish push`, a pull request that was already squash merged, and a branch that began on unfinished work of another session: all were right, and only this session's commit went out.
+- **Not tested:** a real host with required checks, work without Git, and agents other than Claude Code and Codex. The pull requests went to a stand-in for GitHub.
+
 ## 2027-01-01
 
 - **`TESTS.md`, a part of its own for slow tests.** Before, the skill said when to run tests, but not how to make them faster or keep them few. One real project had cleaned up its tests several times: 561 browser tests after the largest cleanup, 606 a week later. In it, removing tests saved little (12 tests: 2% of the time), and running only the affected ones saved most. In another, 12% of the tests took two thirds of the time, because they wait for real time limits. So the file asks first if a test must run now, then what it waits for, and only then what can go, and it ends with what stops the growth. A chosen sample there missed 4 of 19 real failures, so the whole set stays before a release.

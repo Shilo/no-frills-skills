@@ -9,7 +9,7 @@ The skills that belong in every session of every agent. Small, and a person uses
 - **Give the goal, not the procedure.** Use steps only where the order matters, and make each one checkable.
 - **Use words that models know well.** "KISS and YAGNI" says more than a paragraph. Say what to do, not what to avoid.
 - **Load only what is needed.** `SKILL.md` stays below 300 words. What only some requests need is a file beside it, and one sentence says when to open it.
-- **The user chooses nothing.** No model, option, or step to know. The skill starts by itself, understands plain words, and calls other skills if it needs them.
+- **The user chooses nothing.** No model, option, or step to know. The skill starts by itself, unless it finishes or publishes work, understands plain words, and calls other skills if it needs them.
 - **Only what helps in every session belongs here.** A skill for one kind of project gets its own repository.
 - **Extend before you add.** A small change to a skill beats a new skill or a new option.
 - **Name it for what it does,** in one common word. The description says when to use it, because it is loaded in every session.

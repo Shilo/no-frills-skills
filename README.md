@@ -7,7 +7,7 @@
 
 **Less to manage, more work done.** No Frills Skills are simple skills that make AI agents easier to work with. Say what you want in your own words, and the skills do the rest in every session.
 
-**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [Optimize Workflow](#optimize-workflow) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Website](https://shilo.github.io/no-frills-skills/) · [Brand assets](docs/brand.md)
+**[Install](#install)** · [Use it](#use-it) · [Crew](#crew) · [Optimize Workflow](#optimize-workflow) · [Finish](#finish) · [SimplySay](#simplysay) · [Is it for you?](#is-it-for-you) · [Website](https://shilo.github.io/no-frills-skills/) · [Brand assets](docs/brand.md)
 
 ## Skills
 
@@ -15,6 +15,7 @@
 | --- | --- |
 | [**Crew**](#crew) | Better work: several AI models share the job and check each other |
 | [**Optimize Workflow**](#optimize-workflow) | Less waiting: finds where the time goes, and stops needless tests and reviews |
+| [**Finish**](#finish) | Nothing left to chase: merges the work or opens a pull request, and cleans up |
 | [**SimplySay**](#simplysay) | Shorter answers: plain words, with every fact that you need |
 
 ## Install
@@ -50,7 +51,7 @@ To check it, use `status`. To undo it, use `remove`. For one skill only, add its
 
 ## Use it
 
-You need no commands. The skills start by themselves.
+The skills start by themselves. Only Finish waits for your command.
 
 ### Crew
 
@@ -83,6 +84,22 @@ AI writes a change in minutes, and then it can wait for hours. Optimize Workflow
 | `My agents test and review everything again and again.` | Your project gets short rules for how much proof is enough. |
 | `The tests take 40 minutes, and every agent runs them.` | Small changes run only the tests that they need, and agents share finished runs when that is safe. |
 | `Where did the time go this week, in each project?` | You get one page with the hours of each project, what they went into, and the longest runs. |
+
+### Finish
+
+**Use it for** work that is done and only needs to get out of your way.
+
+One command replaces "commit, merge, delete your branch, is anything left?". Finish follows the rules of your project: it merges where you merge, and opens a pull request where others work or a review is required. Claude Code and Codex never start it by themselves.
+
+| You type | What happens |
+| --- | --- |
+| `/finish` | The work is committed, checked, and merged or in a pull request. After a merge, its branch and worktree are removed, unless something in them would be lost. You read only what is left for you. |
+| `/finish push` | The same, and a merge is also pushed. |
+| `/finish pr` | You get a pull request to look at first. |
+
+- It pushes your main branch, deploys, or releases only if you or the rules of your project say so.
+- After the review of a pull request, `/finish merge` merges it and cleans up.
+- In Codex, type `$` in place of `/`.
 
 ### SimplySay
 
