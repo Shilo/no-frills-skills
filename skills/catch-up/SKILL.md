@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Use when somebody comes back to work that agents did without them, such as "catch me up", "what did I miss", "what is done and what is next", "show me before and after", "who is waiting on whom", or "what do you need from me". Not to resume the work, hand it to another agent, or summarize a document.
+description: Always use first when somebody was away and asks what happened or where things stand, in any kind of work, even if the answer looks easy, such as "catch me up", "what did I miss", "anything new?", "what is next", "who waits for whom", "what do you need from me". Not to resume or hand over work, or summarize a text.
 ---
 
 # Catch up
